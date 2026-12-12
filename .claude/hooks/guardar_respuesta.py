@@ -21,7 +21,8 @@ import sys
 INICIO = "<!-- respuesta:inicio -->"
 FIN = "<!-- respuesta:fin -->"
 CABECERA_PROMPT = re.compile(r"^## Prompt (\d+)[ \t]*$", re.M)
-NO_SON_PROMPTS = ("<local-command", "<command-", "This session is being continued")
+NO_SON_PROMPTS = ("<local-command", "<command-", "This session is being continued",
+                  "<task-notification", "<side-sessions-event", "<ci-monitor-event")
 
 
 def normalizar(texto):
