@@ -16,7 +16,7 @@
 - La **lógica de React** (contextos, `PrivateRoute`, custom hooks, router, vistas, checkout) la escribe Claude **en piezas pequeñas**: explica antes, resume después y deja una pregunta tipo examen. No pasa a la siguiente pieza sin que la anterior se haya revisado.
 
 **Registro**:
-- Cada prompt se guarda **automáticamente** en `docs/prompts-ia.md` mediante un hook `UserPromptSubmit` (`.claude/settings.json` → `.claude/hooks/guardar_prompt.py`).
+- Cada prompt se guarda **automáticamente** en `docs/prompts-ia.md` mediante un hook `UserPromptSubmit` (`.claude/settings.json` → `.claude/hooks/guardar_prompt.py`), y la **respuesta** de Claude se añade debajo con un hook `Stop` (`.claude/hooks/guardar_respuesta.py`), porque en el vídeo hay que mostrar «prompts y resultados».
 - La valoración (✅ / 🟡 / ❌), las correcciones, las líneas y el tiempo ahorrado se anotan en `docs/uso-ia.md`.
 - **Sin atribución automática en git**: commits y PR no llevan `Co-Authored-By: Claude` ni "Generated with Claude Code" (`attribution` en `.claude/settings.json`). Los PR los abre Pedro. La trazabilidad del uso de IA vive en `docs/`, no en el historial.
 
