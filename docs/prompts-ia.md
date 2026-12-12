@@ -134,3 +134,30 @@ Base branch: main
 Working directory: /home/pboox/WebstormProjects/relatos-de-papel-front
 </create-pr-command>
 ```
+
+## Prompt 13
+- **Fecha:** 2026-12-12 13:45
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+necesito que agregues una condicion que no agregues el generado con claude. yo ire haciendo los pr
+```
+
+## Prompt 14
+- **Fecha:** 2026-12-12 13:46
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Sí, quítala
+```
+
+## Prompt 15
+- **Fecha:** 2026-12-12 13:46
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Commit the working tree changes with a sensible message.
+```

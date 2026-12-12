@@ -66,6 +66,8 @@ Las decisiones de arquitectura y de forma de trabajar están en `docs/adr/` (ín
 ## Forma de trabajar (importante)
 - Pedro quiere **aprender**: antes de escribir código no trivial, explica brevemente qué vas a hacer y por qué; después, resume qué hace cada pieza (hooks usados, por qué ese hook, de dónde viene el estado). Tendrá que explicarlo en el vídeo y en el examen.
 - Haz cambios **pequeños y revisables**, en ramas `feature/...`, con commits descriptivos (`feat:`, `fix:`, `chore:`, `style:`).
+- **Pull requests: los abre Pedro.** No los crees tú (ni con `gh` ni de otra forma) salvo que te lo pida expresamente en ese momento. Cuando una rama esté lista, súbela si te lo pide y prepárale título y descripción para copiar. **Nunca** añadas a la descripción la línea "🤖 Generated with Claude Code" ni ninguna otra atribución a Claude (también está desactivado en `.claude/settings.json` → `attribution.pr`).
+- **Commits sin atribución a Claude**: no añadas `Co-Authored-By: Claude…` ni líneas parecidas (desactivado en `attribution.commit`). El uso de IA se documenta en `docs/uso-ia.md` y `docs/prompts-ia.md`, no en el historial de git.
 - Comprueba que `npm run build` funciona antes de dar algo por terminado.
 
 ### Modo mixto (acordado con Pedro el 12/12/2026)

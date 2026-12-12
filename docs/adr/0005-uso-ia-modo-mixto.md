@@ -18,6 +18,7 @@
 **Registro**:
 - Cada prompt se guarda **automáticamente** en `docs/prompts-ia.md` mediante un hook `UserPromptSubmit` (`.claude/settings.json` → `.claude/hooks/guardar_prompt.py`).
 - La valoración (✅ / 🟡 / ❌), las correcciones, las líneas y el tiempo ahorrado se anotan en `docs/uso-ia.md`.
+- **Sin atribución automática en git**: commits y PR no llevan `Co-Authored-By: Claude` ni "Generated with Claude Code" (`attribution` en `.claude/settings.json`). Los PR los abre Pedro. La trazabilidad del uso de IA vive en `docs/`, no en el historial.
 
 ## Alternativas consideradas
 - **Que lo escriba todo Pedro y la IA solo revise**: más aprendizaje, pero arriesgado con 6 días.
