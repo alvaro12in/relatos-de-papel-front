@@ -84,7 +84,8 @@ Lo que **no** hace Claude: grabar el vídeo, entregar en Moodle, registrar el gr
 ## Registro de uso de IA (OBLIGATORIO para la entrega)
 El enunciado exige mostrar en el vídeo los prompts y resultados, e indicar: % de respuestas correctas o parcialmente correctas, % de incorrectas, líneas de código generadas con IA y tiempo ahorrado.
 
-**Prompts literales**: se guardan solos en `docs/prompts-ia.md` gracias al hook `UserPromptSubmit` de `.claude/settings.json` (script `.claude/hooks/guardar_prompt.py`). No los copies a mano ni edites ese archivo, salvo para corregir algo que el hook haya guardado mal. En `uso-ia.md` cita el número de prompt (p. ej. "Prompt 7").
+**Prompts literales**: se guardan solos en `docs/prompts-ia.md` gracias al hook `UserPromptSubmit` de `.claude/settings.json` (script `.claude/hooks/guardar_prompt.py`). No los copies a mano. En `uso-ia.md` cita el número de prompt (p. ej. "Prompt 7"); los números no se reutilizan aunque se borren prompts (el hook numera con el máximo + 1).
+- **Limpieza para el vídeo** (al final del proyecto, solo cuando Pedro lo pida): se pueden quitar de `prompts-ia.md` los prompts que no aporten. **Antes** hay que calcular las métricas del criterio 6 (% correctas, parciales, incorrectas, líneas, tiempo) con **todos** los prompts. En `uso-ia.md` no se borra nada: es el registro honesto del que salen las cifras.
 
 **Cada vez que generes o modifiques código, datos o estilos del proyecto**, añade una fila al final de `docs/uso-ia.md` (créalo si no existe con la cabecera de abajo):
 

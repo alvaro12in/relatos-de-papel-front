@@ -69,3 +69,39 @@ agrega una carpeta de docs para que podamos recurir a la informacion que tiene n
 ```text
 Commit the working tree changes with a sensible message.
 ```
+
+## Prompt 8
+- **Fecha:** 2026-12-12 13:40
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+estas guardando cada prompt no?
+```
+
+## Prompt 9
+- **Fecha:** 2026-12-12 13:41
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+luego vamos a quitar los prompts que no nos sirven
+```
+
+## Prompt 10
+- **Fecha:** 2026-12-12 13:42
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Sí, corrígelo
+```
+
+## Prompt 11
+- **Fecha:** 2026-12-12 13:43
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Commit the working tree changes with a sensible message.
+```
