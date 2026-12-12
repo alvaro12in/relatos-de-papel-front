@@ -4,8 +4,8 @@ Proyecto del **Grupo 16**: Pedro Eduardo Cajas Morales, Alvaro Jesús Munive Cal
 Entrega: **18 de diciembre de 2026**. Responde siempre en **español**.
 
 ## Qué es
-SPA de una librería online ("Relatos de Papel") hecha con **React 19 + Vite + React Router v7** (modo declarativo: `BrowserRouter`, `Routes`, `Route`).
-Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. Se despliega en **Vercel** (ya existe `vercel.json` con rewrites a `/`).
+SPA de una librería online ("Relatos de Papel") hecha con **React 19 + Vite + React Router 8** (paquete `react-router` 8.5; modo declarativo: `BrowserRouter`, `Routes`, `Route`). Ver ADR-0001.
+Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. Se despliega en **Vercel** (falta crear `vercel.json` con rewrites a `/index.html`).
 
 ## Requisitos obligatorios (rúbrica)
 | Criterio | Puntos |
@@ -60,13 +60,31 @@ src/
 ```
 Este esquema se reutilizará en la **Actividad 2 (back-end con Spring)**: no cambiarlo sin avisar.
 
+## Decisiones (ADR)
+Las decisiones de arquitectura y de forma de trabajar están en `docs/adr/` (índice en `docs/adr/README.md`). **Consúltalas antes de proponer algo que las contradiga**, y cuando se tome una decisión nueva (librería, estructura, esquema de datos, cambio de enfoque) crea un ADR nuevo con la plantilla `docs/adr/0000-plantilla.md`. Si una decisión cambia, no borres el ADR viejo: márcalo "Sustituido por ADR-XXXX".
+
 ## Forma de trabajar (importante)
 - Pedro quiere **aprender**: antes de escribir código no trivial, explica brevemente qué vas a hacer y por qué; después, resume qué hace cada pieza (hooks usados, por qué ese hook, de dónde viene el estado). Tendrá que explicarlo en el vídeo y en el examen.
 - Haz cambios **pequeños y revisables**, en ramas `feature/...`, con commits descriptivos (`feat:`, `fix:`, `chore:`, `style:`).
 - Comprueba que `npm run build` funciona antes de dar algo por terminado.
 
+### Modo mixto (acordado con Pedro el 12/12/2026)
+El profe pide usar la IA "en modo valida, sugiere, explícame, no en modo hazme", y el examen (sin IA, leyendo código) pregunta por lo que hicimos. El reparto es este:
+
+| Parte | Quién la escribe | Cómo |
+|---|---|---|
+| **Datos de prueba** (`src/data/`: ~500 libros, usuarios, pedidos) | Claude | Lo pide el enunciado. Generarlos con un script o en bloques, no a mano |
+| **CSS / estilos** | Claude | Lo pide el enunciado. Explicar las reglas más destacables (para el vídeo) |
+| Configuración (Vercel, `.gitignore`, empaquetado `.7z`) | Claude | — |
+| **Lógica de React**: contextos, `PrivateRoute`, custom hooks, router, vistas, checkout | Claude, **en piezas pequeñas** | Una pieza por vez (un contexto, un hook, una vista). Antes: qué y por qué. Después: qué hook usa, de dónde viene el estado y una pregunta tipo examen para que Pedro compruebe que lo entiende. No encadenar varias piezas sin que Pedro las revise |
+| Revisión y depuración | Claude | Explicar por qué falla, no solo arreglarlo |
+
+Lo que **no** hace Claude: grabar el vídeo, entregar en Moodle, registrar el grupo ni inventar las métricas de IA (salen de `docs/uso-ia.md`).
+
 ## Registro de uso de IA (OBLIGATORIO para la entrega)
 El enunciado exige mostrar en el vídeo los prompts y resultados, e indicar: % de respuestas correctas o parcialmente correctas, % de incorrectas, líneas de código generadas con IA y tiempo ahorrado.
+
+**Prompts literales**: se guardan solos en `docs/prompts-ia.md` gracias al hook `UserPromptSubmit` de `.claude/settings.json` (script `.claude/hooks/guardar_prompt.py`). No los copies a mano ni edites ese archivo, salvo para corregir algo que el hook haya guardado mal. En `uso-ia.md` cita el número de prompt (p. ej. "Prompt 7").
 
 **Cada vez que generes o modifiques código, datos o estilos del proyecto**, añade una fila al final de `docs/uso-ia.md` (créalo si no existe con la cabecera de abajo):
 
