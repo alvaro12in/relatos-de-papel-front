@@ -18,6 +18,10 @@ cada prompt en cuanto se envía. El resultado y su valoración (✅ / 🟡 / ❌
 [`uso-ia.md`](uso-ia.md).
 """
 
+# Avisos automáticos que la app de Claude mete en la conversación como si fueran un
+# mensaje del usuario (p. ej. "terminó un comando en segundo plano"). No son prompts.
+AVISOS_INTERNOS = ("<task-notification", "<side-sessions-event", "<ci-monitor-event")
+
 
 def autor(raiz):
     try:
@@ -33,7 +37,7 @@ def autor(raiz):
 def main():
     datos = json.load(sys.stdin)
     prompt = (datos.get("prompt") or "").strip()
-    if not prompt:
+    if not prompt or prompt.startswith(AVISOS_INTERNOS):
         return
 
     raiz = os.environ.get("CLAUDE_PROJECT_DIR") or datos.get("cwd") or os.getcwd()
