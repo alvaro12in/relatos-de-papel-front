@@ -161,3 +161,39 @@ Sí, quítala
 ```text
 Commit the working tree changes with a sensible message.
 ```
+
+## Prompt 16
+- **Fecha:** 2026-12-12 13:47
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Sí, súbela
+```
+
+## Prompt 17
+- **Fecha:** 2026-12-12 13:52
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+dame la descripcion
+```
+
+## Prompt 18
+- **Fecha:** 2026-12-12 14:00
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+puedes agregar la configuracion de vercel. esto en otra rama
+```
+
+## Prompt 19
+- **Fecha:** 2026-12-12 14:01
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Commit y push
+```

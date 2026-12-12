@@ -22,4 +22,4 @@ El enunciado pide una SPA con React (la última versión con soporte) y React Ro
 - El código se parece al de las clases: más fácil de explicar en el vídeo y en el examen.
 - En el vídeo conviene aclarar que usamos v8 aunque el enunciado diga v6 (el profesor pidió la última y los conceptos son los mismos).
 - Navegación interna siempre con `<Link>`, `useNavigate` o `<Navigate>`; nunca con `<a href>` ni `window.location`, porque recargan la página y se pierde el estado.
-- Para desplegar en Vercel hará falta un `vercel.json` que reescriba todas las rutas a `/index.html`; si no, recargar en `/books/3` da 404. **Aún no existe** en el repositorio.
+- Para desplegar en Vercel, `vercel.json` reescribe todas las rutas a `/index.html`; si no, recargar en `/books/3` da 404. Como todo acaba en `index.html`, las URLs inexistentes las atrapa React Router con `path="*"` (vista 404).
