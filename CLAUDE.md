@@ -5,7 +5,7 @@ Entrega: **18 de diciembre de 2026**. Responde siempre en **español**.
 
 ## Qué es
 SPA de una librería online ("Relatos de Papel") hecha con **React 19 + Vite + React Router 8** (paquete `react-router` 8.5; modo declarativo: `BrowserRouter`, `Routes`, `Route`). Ver ADR-0001.
-Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. Se despliega en **Vercel** (falta crear `vercel.json` con rewrites a `/index.html`).
+Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. Se despliega en **Vercel**: el repo está enlazado desde el panel, cada merge a `main` despliega a producción y cada rama tiene su vista previa. `vercel.json` reescribe todas las rutas a `/index.html` para que recargar en `/books/3` no dé 404.
 
 ## Requisitos obligatorios (rúbrica)
 | Criterio | Puntos |
