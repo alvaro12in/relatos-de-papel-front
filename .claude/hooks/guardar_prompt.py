@@ -37,6 +37,17 @@ def main():
         return
 
     raiz = os.environ.get("CLAUDE_PROJECT_DIR") or datos.get("cwd") or os.getcwd()
+
+    # Sesiones que no se registran (p. ej. un fork de pruebas). Un id o prefijo de id
+    # por línea; las líneas con # son comentarios. El archivo es *.local → no se sube a git.
+    sesion_id = datos.get("session_id") or ""
+    excluidas = os.path.join(raiz, ".claude", "hooks", "sesiones-sin-registro.local")
+    if sesion_id and os.path.exists(excluidas):
+        with open(excluidas, encoding="utf-8") as f:
+            prefijos = [l.split("#")[0].strip() for l in f]
+        if any(p and sesion_id.startswith(p) for p in prefijos):
+            return
+
     ruta = os.path.join(raiz, "docs", "prompts-ia.md")
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
 
