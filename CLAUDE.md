@@ -41,13 +41,17 @@ Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. S
 ## Estructura
 ```
 src/
-├── components/   # piezas reutilizables (Header, SearchBar, BookCard, BookGrid, CartPanel, CartItem, Footer…)
-├── views/        # páginas (Landing, Login, Home, BookDetail, Checkout, Profile, NotFound)
-├── context/      # AuthContext.jsx + AuthProvider, CartContext.jsx + CartProvider
+├── main.jsx      # AuthProvider → CartProvider → BrowserRouter → <App />
+├── App.jsx       # solo rutas, anidadas en <Route element={<Layout />}>
+├── components/   # una carpeta por componente con su CSS: Layout/, Header/, Footer/, PrivateRoute/, SearchBar/, BookCard/…
+├── views/        # una carpeta por vista: Landing/, Login/, Home/, BookDetail/, Checkout/, Profile/, NotFound/
+├── context/      # auth/ (AuthContext.js + AuthProvider.jsx), cart/ (CartContext.js + CartProvider.jsx)
 ├── hooks/        # custom hooks (useBooks, useBook, useLogin, useCart, useDebounce…)
-├── routes/       # PrivateRoute.jsx
 └── data/         # books.js (~500), users.js, orders.js
 ```
+Sigue la convención de los ejemplos del profesor (ADR-0006). Se importa de `"react-router"` (v8), no de `"react-router-dom"`.
+
+**Ejemplos del profesor**: https://github.com/UnirCs/DWFS-V2-GLOBAL (`02_React/Codigo de apoyo` y `02_React/Ejercicios`). Cuando Pedro pregunte si hay un ejemplo de algo, dale la ruta exacta del archivo para que **lo lea él** y dile qué mirar; no le copies el código.
 
 ## Esquema de datos
 ```js
@@ -59,6 +63,9 @@ src/
 { id, userId, date, items: [{ bookId, title, quantity, price }], total, status }
 ```
 Este esquema se reutilizará en la **Actividad 2 (back-end con Spring)**: no cambiarlo sin avisar.
+
+## Plan de trabajo del grupo
+`docs/plan-trabajo.md` fija el reparto (Pedro: base + auth + checkout; Alvaro: catálogo; Xosed: carrito + landing + 404), **qué archivos son de quién** y los **contratos** de `AuthContext`, `CartContext`, hooks y componentes compartidos. Respeta esas firmas; si una tarea obliga a cambiar un contrato o a tocar archivos de otro miembro, avisa antes de hacerlo.
 
 ## Decisiones (ADR)
 Las decisiones de arquitectura y de forma de trabajar están en `docs/adr/` (índice en `docs/adr/README.md`). **Consúltalas antes de proponer algo que las contradiga**, y cuando se tome una decisión nueva (librería, estructura, esquema de datos, cambio de enfoque) crea un ADR nuevo con la plantilla `docs/adr/0000-plantilla.md`. Si una decisión cambia, no borres el ADR viejo: márcalo "Sustituido por ADR-XXXX".

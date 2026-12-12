@@ -9,7 +9,7 @@
 `/checkout` y `/profile` solo deben verse con sesión iniciada. El contexto vive en memoria: un F5 lo vacía y el usuario "se desloguea" (pregunta que salió en la Clase 04).
 
 ## Decisión
-- **Guardián `PrivateRoute`** (`src/routes/`): si no hay `user`, devuelve `<Navigate to="/login" state={{ from: location.pathname }} replace />`; si hay, pinta la ruta.
+- **Guardián `PrivateRoute`** (`src/components/PrivateRoute/`, ver ADR-0006): si no hay `user`, devuelve `<Navigate to="/login" state={{ from: location.pathname }} replace />`; si hay, pinta la ruta.
 - Tras el login: `navigate(location.state?.from ?? "/profile")`, que cumple "login correcto → perfil" y además devuelve al usuario a donde quería ir.
 - **Sesión en `sessionStorage`**: se escribe al hacer login, se lee como valor inicial del `AuthProvider` y se borra en el logout.
 - **Carrito en `localStorage`**: sobrevive a cerrar la pestaña.

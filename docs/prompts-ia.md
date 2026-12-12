@@ -197,3 +197,12 @@ puedes agregar la configuracion de vercel. esto en otra rama
 ```text
 Commit y push
 ```
+
+## Prompt 20
+- **Fecha:** 2026-12-12 14:14
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Sí, escríbelo
+```

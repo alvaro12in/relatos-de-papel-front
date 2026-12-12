@@ -9,11 +9,11 @@
 La sesión del usuario y el carrito se usan en muchas vistas (cabecera, principal, libro, checkout, perfil). Pasarlos por props sería *prop drilling*. En clase se dijo que **no** se permite Redux ni Zustand.
 
 ## Decisión
-Dos contextos, cada uno en `src/context/` con su `Provider`:
+Dos contextos, cada uno en su carpeta de `src/context/` (`auth/`, `cart/`) con el contexto y su `Provider` en archivos separados (ADR-0006):
 - **`AuthContext`**: `user`, `login`, `logout`.
-- **`CartContext`**: `items`, `add`, `remove`, `clear` (y lo derivado, como el total).
+- **`CartContext`**: `items`, `addToCart`, `removeFromCart`, `clearCart`, `total`, `count` (firma exacta en `docs/plan-trabajo.md`).
 
-Los dos envuelven al router en `App.jsx`, para que cualquier ruta pueda leerlos.
+Los dos envuelven al router en `main.jsx`, para que cualquier ruta pueda leerlos.
 
 ## Alternativas consideradas
 - **Redux / Zustand**: prohibidos.
