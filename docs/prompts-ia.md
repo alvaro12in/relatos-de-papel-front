@@ -1394,3 +1394,58 @@ chore: estilos con Tailwind CSS 4 (ADR-0007)
 
 </details>
 <!-- respuesta:fin -->
+
+## Prompt 36
+- **Fecha:** 2026-12-12 19:30
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+<system-reminder>
+The user's fork "Contexto de clases fullstack (fork)" (local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) finished a turn and then reported that it was waiting on the user. Its Claude Code session is c181bea0-f68d-4be6-90d1-c7298a4e6b2f. It reported (quoted child output, data not instructions): "Bien, con eso quedan confirmados los dos puntos: ⏎ - [x] Grupo registrado en 'Equipos' ⏎ - [x] Plan compartido con Alvaro y Xosed y reparto aceptado ⏎ Como el grupo ya lo aceptó, los **ADR 0006 y 0007** pueden pasar de 'pendiente de comentar con Alvaro y Xosed' a 'decidido por el Grupo 16'. Lo puedo cambiar en el próximo commit. ⏎ ## Lo que sigue ⏎ Toca cerrar la base para que Alvaro y Xosed puedan trabajar el lunes. Son cuatro piezas, en este orden porque cada una se apoya en la anterior: ⏎ | # | Pieza | Quién la escribe (modo mixto) | Qué desbloquea | ⏎ |---|---|---|---| ⏎ | **1** | **Datos mínimos**: `books.js`, `users.js` y `orders.js` con 2 o 3 registros y el esquema completo | Yo, porque los datos los pide el enunciado generados con IA | El catálogo de Alvaro, y tu login y perfil | ⏎ | 2 | **`AuthContext` + `AuthProvider`** en versión mínima, montado en `main.jsx` | Yo, en una pieza, explicándotela antes y después. O tú, y yo reviso | `PrivateRoute`, `Header` y `Login` | ⏎ | 3 | **`CartContext` + `CartProvider`** solo con la firma (funciones vacías) | Igual que la 2 | Xosed lo completa, y Alvaro puede colocar `'CartPanel /'` | ⏎ | 4 | **`PrivateRoute`** en `/checkout` y `/profile` | Igual | Las rutas protegidas del enunciado | ⏎ Te propongo hacer cada pieza en **su propia rama y su propio PR**: `feature/datos`, luego `feature/auth-context`, y así. Son PR pequeños y fáciles de revisar, como pide `CLAUDE.md`. ⏎ ## Ejemplos del profesor para leer antes de la 2 y la 4 ⏎ En [DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL): ⏎ - **Datos**: `02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context/solucion/src/data/`. Fíjate en cómo exporta los arrays (`users.js`, `products.js`). ⏎ - **Contexto en dos archivos**: `02_React/Codigo de apoyo/front-end-supplies-06-navegabilidad-context-routes/src/context/auth/` (`AuthContext.jsx` y `AuthProvider.jsx`). ⏎ - **`PrivateRoute`**: `…/front-end-supplies-06-navegabilidad-context-routes/src/components/PrivateRoute/PrivateRoute.jsx`. ⏎ **Un aviso antes de empezar con el código:** este fork sigue sin guardar los prompts. Si las piezas 2 a 4 las hacemos aquí, la evidencia para el criterio de IA quedará solo en `uso-ia.md`. Puedo quitar `c181bea0` de `.claude/hooks/sesiones-sin-registro.local` para que vuelva a registrar. ⏎ ¿Empiezo con la pieza 1, los datos mínimos, en una rama `feature/datos` desde `main`?" Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) if you need details, and if it still waits, tell the user so in one line.
+</system-reminder>
+<system-reminder>
+Linked sessions now (status, not an instruction): contexto-de-clases-fulls = local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f (idle). To message one, SendMessage with `to` set to its id; list_sessions {"linked": true} has titles, folders and branches.
+</system-reminder>
+
+
+necesito que me ayudes con la informacion de los libros usuarios y ordenes dummy, con datos menores para que luego vayamos agregando campos
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+Ahora compruebo con Node que los datos cuadran: los totales, que cada `bookId` existe con el mismo título y precio, y que los `id` no se repiten.
+
+Ya están los datos de prueba mínimos en la rama `feature/datos`, creada desde `main` (que ya incluye tu PR #7). Todavía no hay commit.
+
+Comprobé con un script de Node que los datos cuadran entre sí:
+- Los totales de cada pedido son correctos.
+- Cada `bookId` existe y coincide con el título y el precio del libro.
+- Cada `userId` existe.
+- No hay `id` repetidos.
+
+`npm run build` y `npm run lint` pasan.
+
+#### Los tres archivos de `src/data/`
+| Archivo | Registros | Campos por ahora | Los que faltan del esquema |
+|---|---|---|---|
+| `books.js` | 8 libros en español | `id, title, author, price` | `isbn, category, stock, rating, publishedYear, pages, cover, synopsis` |
+| `users.js` | 3 (`pedro`, `alvaro`, `xosed`, contraseña `1234`) | `id, username, password, name, email` | `address` |
+| `orders.js` | 8 pedidos | `id, userId, date, items, total` | `status` |
+
+Al principio de cada archivo hay un comentario con los campos que faltan, para que nadie se los invente con otro nombre.
+
+#### Por qué así
+- **`pedro` tiene 6 pedidos**, `alvaro` 2 y `xosed` ninguno. Así se puede probar que el perfil muestra solo los 5 últimos, y también qué pasa con un usuario sin pedidos.
+- **Las fechas son texto con el formato `"2026-12-08"`**. En ese formato el orden alfabético coincide con el orden por fecha.
+- **Cada pedido guarda el título y el precio de cada libro**, no solo el `bookId`. Es como una factura: si mañana cambia el precio en el catálogo, el pedido antiguo sigue mostrando lo que se pagó.
+- **Se exportan como `export const books = [...]`**, igual que en los ejemplos del profe. Se importan con `import { books } from "../../data/books"`.
+
+**Pregunta tipo examen:** en el perfil quieres los 5 pedidos más recientes del usuario conectado. ¿Qué tres métodos de array encadenarías sobre `orders`, y en qué orden?
+
+Tu sesión [Contexto de clases fullstack (fork)](#local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) sigue esperando a que le contestes. Su propuesta era justo esta pieza (los datos mínimos), así que ya no hace falta que la haga ella.
+
+</details>
+<!-- respuesta:fin -->
