@@ -1357,3 +1357,40 @@ Cuando quieras, puedo hacer el commit y subir la rama.
 ```text
 Commit y push
 ```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+Ya está: la rama `chore/tailwind` está en GitHub con dos commits, y antes de subirla comprobé que `npm run build` pasa.
+
+- `1ee1de6 chore: Tailwind CSS 4 con su plugin de Vite (ADR-0007)`
+- `d7b0084 docs: plan de trabajo y CLAUDE.md con estilos en Tailwind`
+
+Por otro lado, tu sesión [Contexto de clases fullstack (fork)](#local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) sigue esperando tu respuesta sobre la rama `feature/rutas`.
+
+##### PR · `chore/tailwind` → `main`
+Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/chore/tailwind
+
+**Título**
+```
+chore: estilos con Tailwind CSS 4 (ADR-0007)
+```
+
+**Descripción**
+```markdown
+## Qué incluye
+- Tailwind CSS 4.3 con su plugin oficial de Vite (`tailwindcss` + `@tailwindcss/vite`, añadido en `vite.config.js`). No hace falta `tailwind.config.js`.
+- `src/index.css` solo lleva `@import "tailwindcss";`. Se quitaron los estilos de la plantilla de Vite porque anulaban las clases de Tailwind (un `h1` con `text-3xl` medía 36 px en vez de 30 px).
+- ADR-0007 con la decisión y las alternativas (CSS propio, Bootstrap/MUI, CSS Modules). Nota en ADR-0006: el `.css` por componente pasa a ser opcional.
+- `docs/plan-trabajo.md` y `CLAUDE.md` actualizados.
+
+## Para Alvaro y Xosed
+- Los estilos van como clases en el JSX: `<h1 className="text-2xl font-bold">`.
+- Los colores de la marca irán en `@theme` de `index.css` (generan clases como `bg-papel`).
+- Si necesitáis una regla global, ponedla dentro de `@layer base { … }`. Una regla suelta fuera de una capa anula las clases de Tailwind.
+- Después de fusionar, ejecutad `npm install` para instalar Tailwind.
+```
+
+</details>
+<!-- respuesta:fin -->

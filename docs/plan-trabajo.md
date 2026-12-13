@@ -38,6 +38,15 @@ src/
 - **Una carpeta por componente y por vista.** Los estilos son **clases de Tailwind en el JSX** (`className="text-xl font-bold"`, ADR-0007). Un `.css` propio al lado solo si algo no se puede hacer con clases.
 - **Estilos globales**: los colores y fuentes de la marca van en `@theme` de `index.css` (así generan clases como `bg-papel`), y cualquier regla global en `@layer base`. Una regla suelta fuera de una capa anula las clases de Tailwind.
 - **Contexto en dos archivos**: el `createContext()` por un lado y el `Provider` por otro (así lo hace el profesor y así no salta el aviso `only-export-components` de ESLint).
+- **Componentes como función flecha con `export default` al final**, todos igual, para importarlos siempre sin llaves (`import Header from "…/Header/Header.jsx"`):
+  ```jsx
+  const Header = () => {
+    return <header>…</header>;
+  };
+
+  export default Header;
+  ```
+  Nada de `export default () => {…}` sin nombre: en las React DevTools sale como `Anonymous` y el recargado en caliente de Vite funciona peor. Esto vale para `components/` y `views/`. Los hooks, los contextos y sus Providers usan export con nombre (`export const useCart = …`, `export const AuthContext = …`, `export const AuthProvider = …`), como en los ejemplos del profesor.
 - **Router**: importamos de `"react-router"` (v8), no de `"react-router-dom"` como en los ejemplos del profesor (v7). Los componentes y hooks son los mismos.
 - Ejemplo del profesor con esta forma: `02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context/solucion/src/` en [DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL).
 
