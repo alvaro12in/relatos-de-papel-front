@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Fondo blanco y texto oscuro por defecto (si no, un navegador en modo oscuro lo pinta negro).
+   Dentro de @layer base para que cualquier clase de Tailwind en el JSX pueda sobrescribirlo. */
+@layer base {
+  body {
+    @apply bg-white text-stone-900;
+  }
+}
