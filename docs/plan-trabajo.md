@@ -33,6 +33,7 @@ src/
 │   ├── auth/         # AuthContext.js (solo createContext) + AuthProvider.jsx (estado y value)
 │   └── cart/         # CartContext.js + CartProvider.jsx
 ├── hooks/            # useLogin.js, useBooks.js, useBook.js, useDebounce.js, useCart.js
+├── utils/            # funciones compartidas sin hooks ni JSX: formato.js (fechas, precios)
 └── data/             # books.js, users.js, orders.js
 ```
 - **Una carpeta por componente y por vista.** Los estilos son **clases de Tailwind en el JSX** (`className="text-xl font-bold"`, ADR-0007). Un `.css` propio al lado solo si algo no se puede hacer con clases.
@@ -132,6 +133,9 @@ count                 // suma de quantity (para el icono del Header)
 | `<CartPanel />` | Xosed | Sin props. Lista `CartItem`, total, botón **Eliminar** por libro y botón **Ir al checkout** | Alvaro lo pone en `Home` y en `BookDetail` |
 | `<AddToCartButton book={book} />` | Xosed | Llama a `addToCart(book)` | Alvaro lo pone **solo** en `BookDetail` |
 | `<PrivateRoute>` | Pedro | Sin `user` → `<Navigate to="/login" state={{ from: location.pathname }} replace />` | `App.jsx` |
+| `formatearPrecio(precio)` | Pedro | `src/utils/formato.js` → `"37,80 €"`. **Usarla siempre para mostrar precios** (nada de `toFixed` suelto) | `OrderCard`, `BookCard`, `BookDetail`, `CartPanel`, `Checkout` |
+| `formatearFecha(fecha)` | Pedro | `src/utils/formato.js`: `"2026-12-08"` → `"8 de diciembre de 2026"` | `OrderCard` |
+| `<OrderCard title date? items total />` | Pedro | Un pedido o resumen; `items` con forma de pedido `[{ bookId, title, quantity, price }]` | `OrderList`, `Checkout` |
 
 ### Reglas del enunciado que no se pueden romper
 - **Solo se añade al carrito desde `BookDetail`.** `BookCard` y `Home` no llevan botón de añadir.
