@@ -1,6 +1,8 @@
-// Vista de inicio de sesión (/login). Por ahora vacía: aquí irá el LoginForm.
+import LoginForm from "../../components/LoginForm/LoginForm.jsx";
+
+// Vista de inicio de sesión (/login).
 const Login = () => {
-  return <></>;
+  return <LoginForm />;
 };
 
 export default Login;
