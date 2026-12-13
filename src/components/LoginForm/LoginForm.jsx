@@ -20,11 +20,15 @@ const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto flex w-full max-w-sm flex-col gap-4 rounded-lg border border-stone-200 bg-white p-6 shadow-sm"
+      className="flex w-full max-w-[480px] flex-col gap-4 rounded-xl border border-stone-200 bg-white p-10 shadow-sm"
     >
-      <h1 className="text-2xl font-bold text-amber-900">Iniciar sesión</h1>
+      <h1 className="text-2xl font-bold text-amber-900">Inicia sesión para continuar</h1>
+      <p className="text-sm text-stone-500">
+        Entra con tu usuario para ver tu perfil y finalizar tus compras. Los libros de tu carrito se
+        conservarán.
+      </p>
 
-      <label className="flex flex-col gap-1 text-sm text-stone-700">
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-stone-600">
         Usuario
         <input
           type="text"
@@ -32,11 +36,12 @@ const LoginForm = () => {
           value={form.username}
           onChange={handleChange}
           autoComplete="username"
-          className="rounded border border-stone-300 px-3 py-2 text-base text-stone-900 focus:border-amber-700 focus:outline-none"
+          placeholder="tu usuario"
+          className="h-12 rounded-md border border-stone-300 px-3 text-base font-normal text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:outline-none"
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-stone-700">
+      <label className="flex flex-col gap-1.5 text-sm font-semibold text-stone-600">
         Contraseña
         <input
           type="password"
@@ -44,12 +49,13 @@ const LoginForm = () => {
           value={form.password}
           onChange={handleChange}
           autoComplete="current-password"
-          className="rounded border border-stone-300 px-3 py-2 text-base text-stone-900 focus:border-amber-700 focus:outline-none"
+          placeholder="••••••••"
+          className="h-12 rounded-md border border-stone-300 px-3 text-base font-normal text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:outline-none"
         />
       </label>
 
       {error && (
-        <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
           {error}
         </p>
       )}
@@ -57,9 +63,9 @@ const LoginForm = () => {
       <button
         type="submit"
         disabled={loading}
-        className="rounded bg-amber-800 px-4 py-2 font-semibold text-white hover:bg-amber-900 disabled:cursor-wait disabled:opacity-60"
+        className="h-13 rounded-md bg-amber-800 font-bold text-white hover:bg-amber-900 disabled:cursor-wait disabled:opacity-60"
       >
-        {loading ? "Entrando…" : "Entrar"}
+        {loading ? "Entrando…" : "Iniciar sesión"}
       </button>
     </form>
   );

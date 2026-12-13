@@ -8,7 +8,8 @@ const Layout = () => {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      {/* flex-col: así una vista puede estirarse hasta el pie con flex-1 (lo usa Login) */}
+      <main className="flex flex-1 flex-col px-5 py-8 sm:px-10">
         <Outlet />
       </main>
       <Footer />

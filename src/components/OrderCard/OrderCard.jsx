@@ -8,7 +8,7 @@ const OrderCard = ({ title, date, items, total }) => {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-4">
-        <span className="font-semibold text-stone-900">{title}</span>
+        <span className="shrink-0 font-bold text-stone-900">{title}</span>
         {date && <span className="text-sm text-stone-500">{formatearFecha(date)}</span>}
       </div>
 

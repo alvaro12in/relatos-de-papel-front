@@ -27,7 +27,7 @@ const OrderList = ({ userId }) => {
   }, [userId]);
 
   return (
-    <div className="rounded-lg border border-stone-200 bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
       <h2 className="mb-4 text-lg font-semibold text-stone-800">
         Mis últimos {MAX_PEDIDOS} pedidos
       </h2>
