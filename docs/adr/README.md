@@ -16,3 +16,4 @@ Un **ADR** (*Architecture Decision Record*) es una nota corta que explica **qué
 | [0004](0004-datos-mock-y-esquema.md) | Datos de prueba en JS con un esquema reutilizable en la A2 | Aceptado |
 | [0005](0005-uso-ia-modo-mixto.md) | IA en "modo mixto" con registro automático de prompts | Aceptado |
 | [0006](0006-estructura-carpetas-por-tipo.md) | Carpetas por tipo como el profesor: una carpeta por componente, contexto en Context + Provider, `Layout` con `Outlet` | Aceptado |
+| [0007](0007-estilos-con-tailwind.md) | Estilos con Tailwind CSS 4 (plugin de Vite, clases en el JSX; `.css` por componente opcional) | Aceptado |

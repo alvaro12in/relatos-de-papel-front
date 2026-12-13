@@ -1,6 +1,6 @@
 # ADR-0006: Estructura de carpetas por tipo, como los ejemplos del profesor
 
-- **Estado:** Aceptado
+- **Estado:** Aceptado (el `.css` por componente lo matiza ADR-0007: con Tailwind pasa a ser opcional)
 - **Fecha:** 2026-12-12
 - **Decidido por:** Pedro (pendiente de comentar con Alvaro y Xosed)
 - **Relacionado con:** criterio 1 (≥ 10 componentes) · criterio 4 (rutas) · ADR-0002 · ADR-0003 · repo del profesor [DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL)
