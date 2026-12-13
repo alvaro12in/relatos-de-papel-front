@@ -36,6 +36,7 @@ Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. S
 - Rutas privadas con un guardián `PrivateRoute` que redirige a `/login` con `state={{ from }}` y `replace`.
 - La sesión se persiste en `sessionStorage` (para no perderla al recargar). El carrito puede persistirse en `localStorage`.
 - Se permiten librerías de estilos o iconos, pero los ≥ 10 componentes deben ser propios.
+- **Estilos con Tailwind CSS 4** (ADR-0007): clases en el JSX; `src/index.css` solo lleva `@import "tailwindcss"`, el `@theme` de la marca y reglas globales dentro de `@layer base` (una regla fuera de capa anula las clases). Un `.css` por componente solo si algo no se puede hacer con clases.
 - Nunca subir `node_modules`.
 
 ## Estructura
@@ -43,7 +44,7 @@ Sin back-end ni peticiones HTTP: todos los datos son **mocks** en `src/data/`. S
 src/
 ├── main.jsx      # AuthProvider → CartProvider → BrowserRouter → <App />
 ├── App.jsx       # solo rutas, anidadas en <Route element={<Layout />}>
-├── components/   # una carpeta por componente con su CSS: Layout/, Header/, Footer/, PrivateRoute/, SearchBar/, BookCard/…
+├── components/   # una carpeta por componente (estilos con Tailwind; .css solo si hace falta): Layout/, Header/, Footer/, PrivateRoute/, SearchBar/, BookCard/…
 ├── views/        # una carpeta por vista: Landing/, Login/, Home/, BookDetail/, Checkout/, Profile/, NotFound/
 ├── context/      # auth/ (AuthContext.js + AuthProvider.jsx), cart/ (CartContext.js + CartProvider.jsx)
 ├── hooks/        # custom hooks (useBooks, useBook, useLogin, useCart, useDebounce…)
@@ -83,7 +84,7 @@ El profe pide usar la IA "en modo valida, sugiere, explícame, no en modo hazme"
 | Parte | Quién la escribe | Cómo |
 |---|---|---|
 | **Datos de prueba** (`src/data/`: ~500 libros, usuarios, pedidos) | Claude | Lo pide el enunciado. Generarlos con un script o en bloques, no a mano |
-| **CSS / estilos** | Claude | Lo pide el enunciado. Explicar las reglas más destacables (para el vídeo) |
+| **CSS / estilos** (clases de Tailwind) | Claude | Lo pide el enunciado. Explicar las clases y reglas más destacables (para el vídeo) |
 | Configuración (Vercel, `.gitignore`, empaquetado `.7z`) | Claude | — |
 | **Lógica de React**: contextos, `PrivateRoute`, custom hooks, router, vistas, checkout | Claude, **en piezas pequeñas** | Una pieza por vez (un contexto, un hook, una vista). Antes: qué y por qué. Después: qué hook usa, de dónde viene el estado y una pregunta tipo examen para que Pedro compruebe que lo entiende. No encadenar varias piezas sin que Pedro las revise |
 | Revisión y depuración | Claude | Explicar por qué falla, no solo arreglarlo |

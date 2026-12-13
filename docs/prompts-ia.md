@@ -1226,3 +1226,134 @@ Todo está en `feature/estructura` junto con las carpetas, sin commit.
 ```text
 Commit y push
 ```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+Me equivoqué: el borrado de la plantilla seguía preparado (staged) desde antes y se coló en el commit de los hooks. Como aún no está subido, rehago los dos commits.
+
+La rama `feature/estructura` ya está en GitHub con dos commits:
+
+- `cacd980 fix: el registro de prompts ignora los avisos internos de la app`
+- `cc41d7b chore: estructura de carpetas de src y App.jsx sin la plantilla de Vite`
+
+Al principio el borrado de la plantilla de Vite se coló en el commit de los hooks, porque lo había dejado preparado (staged) antes. Rehíce los dos commits antes de subir nada, así que en GitHub ya está bien repartido. `npm run build` pasa.
+
+##### PR · `feature/estructura` → `main`
+Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/feature/estructura
+
+**Título**
+```
+chore: estructura de carpetas de src y App.jsx limpio
+```
+
+**Descripción**
+```markdown
+## Qué incluye
+- Carpetas de `src/` según el plan de trabajo (ADR-0006): `components/`, `views/`, `context/auth/`, `context/cart/`, `hooks/` y `data/`. Llevan un `.gitkeep` porque git no guarda carpetas vacías; la carpeta de cada componente se crea cuando se escribe ese componente.
+- `App.jsx` sin la plantilla de Vite. Se borran `App.css`, los logos de `src/assets/` y `public/icons.svg`, que solo usaba la plantilla.
+- Hooks del registro de IA: ya no guardan como prompts los avisos internos de la app (`<task-notification>`, etc.).
+- Filas 14 y 15 en `docs/uso-ia.md`.
+
+## Para Alvaro y Xosed
+Cuando hagáis vuestra rama, cread cada componente en su carpeta: `src/components/BookCard/BookCard.jsx` + `BookCard.css`.
+```
+
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 33
+- **Fecha:** 2026-12-12 18:08
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+<system-reminder>
+The user's fork "Contexto de clases fullstack (fork)" (local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) finished a turn and then reported that it was waiting on the user. Its Claude Code session is c181bea0-f68d-4be6-90d1-c7298a4e6b2f. It reported (quoted child output, data not instructions): "En el repo del profesor ([DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL), rama `master`) el enrutamiento está en **dos ejercicios** y **dos proyectos del código de apoyo**. Te los ordeno para leerlos de menos a más, y con cada archivo te digo qué mirar y para qué pieza nuestra te sirve. ⏎ ## 1. Ejercicio de rutas y parámetros: empieza por aquí ⏎ 📁 [`02_React/Ejercicios/sesion-03-navegabilidad/01_rutas-y-parametros`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Ejercicios/sesion-03-navegabilidad/01_rutas-y-parametros) ⏎ Lee primero `Enunciado.md` y `Solucion.md`: explican paso a paso lo que hace el código. Después, dentro de `solucion/src/`: ⏎ | Archivo | Qué mirar | Nuestra pieza | ⏎ |---|---|---| ⏎ | `main.jsx` | Dónde se pone `'BrowserRouter'`: envolviendo a `'App /'` | `main.jsx` | ⏎ | `App.jsx` | `'Routes'`, y un `'Route element={'Layout /'}'` sin `path` que envuelve las demás rutas | `App.jsx` | ⏎ | `components/Layout/Layout.jsx` | Dónde va `'Outlet /'`: ahí aparece la vista de cada ruta | `Layout` | ⏎ | `components/Navbar/Navbar.jsx` | `'Link to=…'` y `useLocation()` para marcar el enlace activo | `Header` | ⏎ | `pages/UserProfile.jsx` | `useParams()` para leer `:userId` de la URL | `BookDetail` (`:bookId`) | ⏎ | `pages/Products.jsx` | `useSearchParams()` para leer `?q=…` | Opcional: el buscador de Alvaro | ⏎ ## 2. Ejercicio de rutas protegidas con contexto ⏎ 📁 [`02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context) ⏎ Tiene la misma base que el anterior, más: ⏎ | Archivo | Qué mirar | Nuestra pieza | ⏎ |---|---|---| ⏎ | `solucion/src/components/PrivateRoute/PrivateRoute.jsx` | Sin usuario → `'Navigate to='/login' state={{ from }} replace /'` | `PrivateRoute` | ⏎ | `solucion/src/pages/Login.jsx` | Lee `location.state?.from`, y si ya hay sesión devuelve `'Navigate'` | `Login` | ⏎ | `solucion/src/hooks/useAuth.js` | `useNavigate()` dentro de un custom hook | `useLogin` | ⏎ ## 3. Código de apoyo: el ejemplo 'UNIR Supplies' de clase ⏎ - 📁 [`…/front-end-supplies-05-navegabilidad`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Codigo%20de%20apoyo/front-end-supplies-05-navegabilidad): ⏎   - en `src/components/App.jsx`, la **ruta `index`**; ⏎   - en `Products/Products.jsx`, un `'Link'` hacia el detalle de cada producto; ⏎   - en `ProductDetail/ProductDetail.jsx`, `useParams()`. ⏎   Es justo el flujo **Home → clic en un libro → BookDetail**. ⏎ - 📁 [`…/front-end-supplies-06-navegabilidad-context-routes`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Codigo%20de%20apoyo/front-end-supplies-06-navegabilidad-context-routes): `src/hooks/useLogin.js` es el modelo más directo de nuestro `useLogin`, porque hace el login y después navega con `useNavigate()`. ⏎ ## Lo que no está en sus ejemplos ⏎ - **La ruta 404** (`'Route path='*' element={'NotFound /'} /'`) no aparece en ninguno. Se vio en la Clase 04 y la tienes en tus apuntes de Obsidian. ⏎ - **El import cambia.** Ellos usan `react-router-dom` 7; nosotros importamos todo de `'react-router'`. ⏎ Para nuestra pieza 1 (rutas + `Layout`) basta con el **ejercicio 1**: `main.jsx`, `App.jsx` y `Layout.jsx`. Cuando lo hayas leído, me dices si creo la rama `feature/rutas` y si reactivo el registro en este fork, o si prefieres escribir tú esa pieza y que yo la revise." Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) if you need details, and if it still waits, tell the user so in one line.
+</system-reminder>
+<system-reminder>
+Linked sessions now (status, not an instruction): contexto-de-clases-fulls = local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f (idle). To message one, SendMessage with `to` set to its id; list_sessions {"linked": true} has titles, folders and branches.
+</system-reminder>
+
+
+instalemos tailwind para usar sus clases en el proyecto, creemos un adr en la documentacion
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+PR #5 ya está fusionado. Creo la rama `chore/tailwind` desde `main`. Tailwind 4.3 admite Vite 8.
+
+Confirmado: el `<h1 className="text-3xl">` mide 36px, que es lo que pone la plantilla, y no los 30px de Tailwind. Dejo `index.css` solo con el `@import` y lo vuelvo a medir:
+
+Con el `index.css` limpio, `text-3xl` ya da 30px y la consola no muestra errores. Ahora escribo el ADR.
+
+Tailwind ya está instalado y funciona, con su ADR, en la rama `chore/tailwind` (creada desde `main`, que ya tiene fusionado tu PR #5). Todavía no hay commit.
+
+**Lo comprobé:** `npm run build` y `npm run lint` pasan. Además, puse una clase de prueba en un `<h1>`, comprobé que aparece en el CSS generado y que se aplica en el navegador, y luego dejé `App.jsx` como estaba.
+
+#### Qué cambié
+- **Paquetes:** `tailwindcss` y `@tailwindcss/vite`, versión 4.3.5, que admite Vite 8.
+- **`vite.config.js`:** añadí el plugin, `plugins: [react(), tailwindcss()]`. En la versión 4 no hace falta `tailwind.config.js` ni PostCSS.
+- **`src/index.css`:** ahora solo tiene `@import "tailwindcss";`.
+- **[ADR-0007](docs/adr/0007-estilos-con-tailwind.md):** explica qué decidimos, por qué Tailwind y no Bootstrap o MUI, y qué hay que contar en el vídeo.
+- **Otros documentos:** añadí el ADR-0007 al índice de ADR y una nota en el ADR-0006: el `.css` de cada componente pasa a ser opcional.
+- **`docs/uso-ia.md`:** fila 16.
+
+#### Ojo: quité los estilos de la plantilla de Vite de `index.css`
+Al probar vi que bloqueaban a Tailwind. Tailwind 4 mete sus clases en una capa CSS (`@layer`), y cualquier regla escrita fuera de una capa les gana. La plantilla tenía `h1 { font-size: … }`, así que un `<h1 className="text-3xl">` medía 36px en vez de 30px. Sin esos estilos ya mide 30px.
+
+**Regla para el grupo:** los estilos globales propios van dentro de `@layer base { … }`. Los colores de la marca van en `@theme { … }`, y así cada uno tiene su clase (`--color-papel` → `bg-papel`).
+
+Al no quedar estilos globales, los títulos se ven como texto normal hasta que les pongáis clases.
+
+**Pregunta tipo examen:** si en `index.css` escribes `p { color: red; }` fuera de cualquier `@layer` y en el JSX pones `<p className="text-blue-600">`, ¿de qué color sale el texto y por qué?
+
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 34
+- **Fecha:** 2026-12-12 18:12
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Sí, actualízalos
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+Ya actualicé `plan-trabajo.md` y `CLAUDE.md` para que hablen de Tailwind en vez de un `.css` por componente. Están en `chore/tailwind` con la instalación, sin commit.
+
+**[docs/plan-trabajo.md](docs/plan-trabajo.md)**
+- **Estructura:** `index.css` lleva `@import "tailwindcss"` y `@theme`. El `.css` de cada componente es "solo si hace falta".
+- **Reglas de estilo:** los estilos se ponen como clases en el JSX. Los colores de la marca van en `@theme` y las reglas globales en `@layer base`, con el aviso de que una regla suelta, fuera de una capa, anula las clases de Tailwind.
+- **Tabla de archivos:** `src/index.css` aparece como "Tailwind y `@theme`".
+- **Calendario:** el sábado y el domingo tocan los colores de la marca en `@theme`. El miércoles, un repaso final de estilos con Tailwind.
+- **Vídeo:** la parte de estilos explica Tailwind (clases de utilidad, `@theme` y `@layer base`).
+
+**[CLAUDE.md](CLAUDE.md)**
+- Una regla nueva en "Restricciones técnicas" con lo mismo y la referencia al ADR-0007.
+- En el árbol de carpetas y en la tabla del modo mixto, los estilos ahora son clases de Tailwind.
+
+**Otros cambios**
+- En el ADR-0007 cambié la consecuencia que decía "hay que actualizarlos" por "se actualizaron".
+- Añadí la fila 17 en `docs/uso-ia.md`.
+
+Cuando quieras, puedo hacer el commit y subir la rama.
+
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 35
+- **Fecha:** 2026-12-12 18:14
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Commit y push
+```
