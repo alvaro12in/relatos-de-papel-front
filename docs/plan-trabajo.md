@@ -21,13 +21,13 @@ Cada uno tiene **su propio custom hook** y usa `useState`, `useEffect` y `useCon
 src/
 ├── main.jsx          # StrictMode → AuthProvider → CartProvider → BrowserRouter → <App />
 ├── App.jsx           # solo las rutas, anidadas dentro de <Route element={<Layout />}>
-├── index.css         # variables globales (colores, tipografía, espacios)
-├── components/       # cada componente en su carpeta: Header/Header.jsx + Header.css
+├── index.css         # @import "tailwindcss" + @theme (colores y fuentes de la marca)
+├── components/       # cada componente en su carpeta: Header/Header.jsx (+ Header.css solo si hace falta)
 │   ├── Layout/       # Header + <main><Outlet /></main> + Footer
 │   ├── Header/  Footer/  PrivateRoute/  LoginForm/  OrderList/
 │   ├── SearchBar/  BookCard/  BookGrid/
 │   └── CartPanel/  CartItem/  AddToCartButton/
-├── views/            # una carpeta por vista: Home/Home.jsx + Home.css
+├── views/            # una carpeta por vista: Home/Home.jsx
 │   └── Landing/  Login/  Home/  BookDetail/  Checkout/  Profile/  NotFound/
 ├── context/
 │   ├── auth/         # AuthContext.js (solo createContext) + AuthProvider.jsx (estado y value)
@@ -35,18 +35,19 @@ src/
 ├── hooks/            # useLogin.js, useBooks.js, useBook.js, useDebounce.js, useCart.js
 └── data/             # books.js, users.js, orders.js
 ```
-- **Una carpeta por componente y por vista**, con su `.css` al lado usando las variables de `index.css`.
+- **Una carpeta por componente y por vista.** Los estilos son **clases de Tailwind en el JSX** (`className="text-xl font-bold"`, ADR-0007). Un `.css` propio al lado solo si algo no se puede hacer con clases.
+- **Estilos globales**: los colores y fuentes de la marca van en `@theme` de `index.css` (así generan clases como `bg-papel`), y cualquier regla global en `@layer base`. Una regla suelta fuera de una capa anula las clases de Tailwind.
 - **Contexto en dos archivos**: el `createContext()` por un lado y el `Provider` por otro (así lo hace el profesor y así no salta el aviso `only-export-components` de ESLint).
 - **Router**: importamos de `"react-router"` (v8), no de `"react-router-dom"` como en los ejemplos del profesor (v7). Los componentes y hooks son los mismos.
 - Ejemplo del profesor con esta forma: `02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context/solucion/src/` en [DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL).
 
 ### Archivos de cada uno
-Cada archivo tiene **un solo dueño**. Si necesitas cambiar un archivo de otro, avísale o pídeselo en su PR. Una carpeta de componente incluye su `.jsx` y su `.css`.
+Cada archivo tiene **un solo dueño**. Si necesitas cambiar un archivo de otro, avísale o pídeselo en su PR. Una carpeta de componente incluye su `.jsx` y, si lo tiene, su `.css`.
 
 | Pedro | Alvaro | Xosed |
 |---|---|---|
 | `src/main.jsx`, `src/App.jsx` | `src/hooks/useBooks.js` | `src/context/cart/` |
-| `src/index.css` (variables globales) | `src/hooks/useDebounce.js` | `src/hooks/useCart.js` |
+| `src/index.css` (Tailwind y `@theme`) | `src/hooks/useDebounce.js` | `src/hooks/useCart.js` |
 | `src/data/*` | `src/hooks/useBook.js` | `src/components/CartPanel/` |
 | `src/context/auth/` | `src/components/SearchBar/` | `src/components/CartItem/` |
 | `src/hooks/useLogin.js` | `src/components/BookCard/` | `src/components/AddToCartButton/` |
@@ -135,9 +136,9 @@ count                 // suma de quantity (para el icono del Header)
 
 | Día | Pedro | Alvaro | Xosed |
 |---|---|---|---|
-| **Sáb 12 – Dom 13** | `feature/base`: datos, carpetas, rutas con vistas vacías, `Layout`/`Header`/`Footer`, variables CSS y contratos. PR a `main` **el domingo como tarde** | Repasar la Clase 03 (hooks, `useEffect`, custom hooks) y el código de apoyo 03–04 | Repasar las Clases 03 y 04 (contexto, rutas) y el código de apoyo 02 y 06 |
+| **Sáb 12 – Dom 13** | `feature/base`: datos, carpetas, rutas con vistas vacías, `Layout`/`Header`/`Footer`, colores de la marca en `@theme` y contratos. PR a `main` **el domingo como tarde** | Repasar la Clase 03 (hooks, `useEffect`, custom hooks) y el código de apoyo 03–04 | Repasar las Clases 03 y 04 (contexto, rutas) y el código de apoyo 02 y 06 |
 | **Lun 14 – Mar 15** | `feature/auth`: Auth, Login, `PrivateRoute`, Perfil y Checkout | `feature/catalogo` | `feature/carrito` + Landing + 404 |
-| **Mié 16** | Fusionar los PR, CSS final con IA, repaso de la rúbrica | Revisar el PR de Xosed | Revisar el PR de Alvaro |
+| **Mié 16** | Fusionar los PR, repaso final de estilos (Tailwind) con IA, repaso de la rúbrica | Revisar el PR de Xosed | Revisar el PR de Alvaro |
 | **Jue 17** | Calcular métricas de IA. Grabar el vídeo (cada uno su parte) | | |
 | **Vie 18** | Preparar el `.7z` y entregar (Pedro y Alvaro son los portavoces y deben entregar) | | |
 
@@ -171,7 +172,7 @@ count                 // suma de quantity (para el icono del Header)
 | Auth: `AuthContext`, `useLogin`, Login y Perfil | Pedro | 2 |
 | Catálogo: `useBooks`, `useDebounce`, `useBook`, búsqueda por título y vista de libro | Alvaro | 4 |
 | Carrito: `CartContext`, `useCart`, `localStorage`, añadir/eliminar y Checkout (alerta → vaciar → redirigir) | Xosed (Checkout: Pedro) | 4 |
-| Estilos CSS más destacables | Quien hizo cada parte | 2 |
+| Estilos: Tailwind (clases de utilidad, `@theme`, `@layer base`) y lo más destacable de cada parte | Quien hizo cada parte | 2 |
 | Uso de IA: prompts, % correctas/incorrectas, líneas y tiempo ahorrado | Pedro | 2 |
 | Despliegue en Vercel funcionando | Pedro | 1 |
 
