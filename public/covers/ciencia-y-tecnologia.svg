@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
+  <rect width="300" height="450" fill="#1d4ed8"/>
+  <rect x="20" y="20" width="260" height="410" fill="none" stroke="#fffbeb" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="150" y="215" fill="#fffbeb" font-family="Georgia, serif" font-size="26" text-anchor="middle">Ciencia y tecnología</text>
+  <text x="150" y="400" fill="#fffbeb" fill-opacity="0.8" font-family="Georgia, serif" font-size="16" text-anchor="middle">Relatos de Papel</text>
+</svg>
