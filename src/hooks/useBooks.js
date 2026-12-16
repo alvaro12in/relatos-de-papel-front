@@ -1,0 +1,27 @@
+import { useEffect, useMemo, useState } from "react";
+import { books as allBooks } from "../data/books.js";
+
+// Contrato del plan: useBooks(query) -> { books, loading }, filtra solo por título sin distinguir mayúsculas.
+export const useBooks = (query = "") => {
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    const timerId = setTimeout(() => {
+      setLoading(false);
+    }, 150);
+
+    return () => clearTimeout(timerId);
+  }, [query]);
+
+  const filteredByTitle = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) return allBooks;
+
+    return allBooks.filter((book) =>
+      book.title.toLowerCase().includes(normalizedQuery)
+    );
+  }, [query]);
+
+  return { books: filteredByTitle, loading };
+};
