@@ -16,6 +16,7 @@ import BookBreadcrumbs from "../../components/BookBreadcrumbs/BookBreadcrumbs.js
 import BookSpecs from "../../components/BookSpecs/BookSpecs.jsx";
 import BookPurchaseActions from "../../components/BookPurchaseActions/BookPurchaseActions.jsx";
 import BookReviews from "../../components/BookReviews/BookReviews.jsx";
+import CartPanel from "../../components/CartPanel/CartPanel.jsx";
 
 const BookDetail = () => {
   const { bookId } = useParams();
@@ -54,7 +55,7 @@ const BookDetail = () => {
     return (
       <div
         role="status"
-        className="mx-auto w-full max-w-7xl rounded-xl border border-stone-200 bg-stone-50 px-6 py-16 text-center text-stone-600"
+        className="mx-auto w-full max-w-[1600px] rounded-xl border border-stone-200 bg-stone-50 px-6 py-16 text-center text-stone-600"
       >
         <p>Cargando ficha del libro...</p>
       </div>
@@ -99,7 +100,7 @@ const BookDetail = () => {
       : "text-stone-600 hover:text-amber-900";
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 lg:flex-row lg:items-start">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-8 lg:flex-row lg:items-start">
       <div className="flex min-w-0 flex-1 flex-col gap-8">
         <BookBreadcrumbs
           category={book.category}
@@ -233,8 +234,8 @@ const BookDetail = () => {
         <BookReviews reviews={reviews} averageRating={book.rating} />
       </div>
 
-      {/* Panel lateral del carrito obligatorio en Home y BookDetail */}
-
+      {/* Panel lateral del carrito */}
+        <CartPanel />
     </div>
   );
 };

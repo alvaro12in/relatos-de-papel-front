@@ -1521,3 +1521,83 @@ Para probar levanté un servidor temporal de Vite (el tuyo estaba apagado); ya l
 
 </details>
 <!-- respuesta:fin -->
+
+## Prompt 39
+- **Pedido:** aplicar estilos con Tailwind CSS y diseño responsive a la vista `Home` y a los componentes del catálogo siguiendo la paleta `amber` y `stone` del proyecto.
+- **Fecha:** 2026-12-16 15:10
+- **Quién:** alvaro12in
+- **Herramienta:** Gemini
+
+```text
+Apliquemos los estilos con Tailwind CSS a la vista de catálogo en `Home` y a sus componentes, manteniendo intacta la lógica.
+
+### Criterios para los estilos
+1. **Paleta y coherencia visual:** Usa la paleta `amber` y `stone` del resto del proyecto para que encaje de forma natural con el diseño general.
+2. **Respeto a la lógica y Clean Code:** No rompas la separación de responsabilidades ni dupliques lógica dentro del JSX.
+3. **Responsive y accesibilidad:** Adapta el layout del wireframe a móviles, tablets y escritorio, cuidando el contraste de texto, el foco visible (`focus-visible`) y los estados interactivos.
+4. **Alcance:** Aplica los estilos en los componentes ya creados para `Home`.
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Gemini</summary>
+
+Se aplicaron las clases de utilidad de Tailwind CSS 4 (ADR-0007) en `SearchBar`, `CategorySection`, `ResultsHeader`, `FilterSidebar`, `BookCard`, `BookGrid` y `Home` sin modificar `src/index.css` ni añadir hojas `.css` propias:
+
+- **Paleta coherente:** fondos `bg-amber-50` y `bg-stone-50`, títulos en `text-amber-900`, acciones principales en `bg-amber-800 hover:bg-amber-900`, bordes `border-stone-200` y badges de disponibilidad diferenciados (`emerald` para disponible y `stone` para agotado).
+- **Maquetación responsive:** formulario adaptable (`flex-col sm:flex-row`) en `SearchBar`, grilla de categorías `grid-cols-2 sm:grid-cols-3 xl:grid-cols-4`, tarjetas con proporción vertical `aspect-[3/4]` y panel lateral de filtros adaptable (`md:w-60`).
+- **Accesibilidad:** etiquetas ocultas con `sr-only` donde aplica, `aria-pressed` y `aria-expanded` en controles de categoría, y anillos de foco `focus-visible:outline-2 focus-visible:outline-amber-800` en todos los elementos interactivos.
+
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 40
+- **Pedido:** aplicar estilos con Tailwind CSS y maquetación responsive a la vista `BookDetail` y sus subcomponentes manteniendo intacta la lógica.
+- **Fecha:** 2026-12-16 15:40
+- **Quién:** alvaro12in
+- **Herramienta:** Gemini
+
+```text
+Apliquemos los estilos con Tailwind CSS a la vista de "BookDetail" y a sus componentes, manteniendo intacta la lógica.
+
+### Criterios para los estilos
+1. **Paleta y coherencia visual:** Usa la paleta `amber` y `stone` del resto del proyecto para que encaje de forma natural con el diseño general.
+2. **Respeto a la lógica y Clean Code:** No rompas la separación de responsabilidades ni dupliques lógica dentro del JSX.
+3. **Responsive y accesibilidad:** Adapta el layout del wireframe a móviles, tablets y escritorio, cuidando el contraste de texto, el foco visible (`focus-visible`) y los estados interactivos.
+4. **Alcance:** Aplica los estilos en los componentes ya creados para `BookDetail`.
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Gemini</summary>
+
+Se estilizaron `BookBreadcrumbs`, `BookSpecs`, `BookPurchaseActions`, `BookReviews` y `BookDetail` reutilizando los tokens visuales `amber` y `stone` del proyecto:
+
+- **Estructura de la ficha:** grilla responsive en dos columnas para portada y metadatos (`grid-cols-1 md:grid-cols-[280px_1fr] xl:grid-cols-[320px_1fr]`) con portada en proporción `aspect-[3/4]`.
+- **Variantes visuales y ficha técnica:** badges diferenciados por formato y stock (`bg-emerald-50` vs `bg-stone-800 text-white`), identificador `ISBN`/`eISBN` en `font-mono`, bloque técnico en tres columnas (`sm:grid-cols-3` sobre `bg-stone-50`) y avisos contextuales destacados.
+- **Controles y reseñas:** estados deshabilitados claros (`cursor-not-allowed bg-stone-200 text-stone-500`) para ediciones agotadas, homologación visual con `AddToCartButton` y tarjetas de reseñas en cuadrícula `md:grid-cols-2`.
+
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 41
+- **Pedido:** ajustar la estructura y distribución del layout en escritorio para integrar `<CartPanel />` en `Home` y `BookDetail` sin comprimir el contenido principal.
+- **Fecha:** 2026-12-16 16:00
+- **Quién:** alvaro12in
+- **Herramienta:** Gemini
+
+```text
+Ayúdame a integrar CartPanel; actualmente se reduce bastante el rango visual del contenido de Home en desktop al agregar el carrito, y sucede algo similar con BookDetail.
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Gemini</summary>  
+
+Para conservar intacto `CartPanel.jsx` (`sticky top-4 lg:w-80`) sin estrechar el catálogo ni la ficha del libro en monitores de escritorio:
+
+- **Ampliación del contenedor:** se pasó el ancho máximo de `Home` y `BookDetail` de `max-w-7xl` (1280 px) a `max-w-[1600px]`, recuperando los 320 px que ocupa la columna lateral del carrito.
+- **Jerarquía superior a ancho completo:** se ubicaron `SearchBar` (en `Home`) y `BookBreadcrumbs` (en `BookDetail`) en la franja superior a ancho completo, abriendo justo debajo el contenedor `lg:flex-row lg:items-start` donde conviven el contenido principal (`flex-1 min-w-0`) y `<CartPanel />`.
+
+</details>
+<!-- respuesta:fin -->
