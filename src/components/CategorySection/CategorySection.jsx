@@ -1,6 +1,7 @@
 const CategorySection = ({
   categories = [],
   selectedCategory,
+  showAll = false,
   onSelectCategory,
   onViewAll,
 }) => {
@@ -10,13 +11,16 @@ const CategorySection = ({
         <h2 id="categories-heading" className="text-xl font-bold text-amber-900 sm:text-2xl">
           Categorías de libros
         </h2>
-        <button
-          type="button"
-          onClick={onViewAll}
-          className="shrink-0 cursor-pointer text-sm font-semibold text-amber-800 underline underline-offset-4 transition-colors hover:text-amber-950 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800"
-        >
-          Ver todas
-        </button>
+        {categories.length > 0 && onViewAll && (
+          <button
+            type="button"
+            onClick={onViewAll}
+            aria-expanded={showAll}
+            className="shrink-0 cursor-pointer text-sm font-semibold text-amber-800 underline underline-offset-4 transition-colors hover:text-amber-950 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800"
+          >
+            {showAll ? "Ver menos" : "Ver todas"}
+          </button>
+        )}
       </header>
 
       {categories.length === 0 ? (

@@ -1,4 +1,5 @@
 export const DEFAULT_FEATURED_LIMIT = 4;
+export const DEFAULT_VISIBLE_CATEGORIES_LIMIT = 4;
 
 export const BOOK_CATEGORIES = [
   "Ciencia y tecnología",
