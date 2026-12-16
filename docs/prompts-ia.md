@@ -1449,3 +1449,75 @@ Tu sesión [Contexto de clases fullstack (fork)](#local_c181bea0-f68d-4be6-90d1-
 
 </details>
 <!-- respuesta:fin -->
+
+## Prompt 38
+- **Pedido:** generar con un script de Node unos 500 libros de prueba con portadas por categoría, y completar direcciones en usuarios y status en pedidos.
+- **Fecha:** 2026-12-15 17:35
+- **Quién:** pbooox
+- **Sesión:** `c181bea0`
+
+```text
+Vamos con lo que no bloquea.
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+`feature/datos` ya existe: es la rama de los datos mínimos, ya fusionada en `main`. Para no mezclarla con esta, uso un nombre nuevo:
+
+Ahora el script. Va en `scripts/`, fuera de `src/`, porque es una herramienta de desarrollo: no forma parte de la app.
+
+Ahora título y sinopsis cuentan lo mismo y no quedan errores de "de el"/"a el". Corrijo un último detalle, "Canciones para frontera", al que le falta el artículo:
+
+Compruebo que los pedidos siguen cuadrando con el catálogo y paso lint y build:
+
+Las 8 portadas cargan. Pero en la captura parece que "Fantasía" y "Poesía" salen sin tilde, así que lo compruebo en el archivo:
+
+En el archivo sí están las tildes ("Fantasía", "Poesía"); en la captura reducida solo no se distinguen. Ahora pruebo un login real, porque `users.js` cambió:
+
+Todo funciona. Apago el servidor temporal y borro su configuración:
+
+Los datos ya están completos, en la rama `feature/datos-completos`. Todavía no he hecho commit.
+
+**Qué hay**
+- **Los ~500 libros.** `src/data/books.js` tiene ahora **500 libros**, uno por línea, con los 12 campos del esquema. Los genera el script `scripts/generar-libros.js`, que se ejecuta con `node scripts/generar-libros.js`:
+  - Los 8 primeros son los reales de antes: mismo id, título y precio, y les completé los campos que faltaban.
+  - Los otros 492 tienen títulos y autores inventados, repartidos en 8 categorías.
+  - 48 libros salen con `stock: 0`, para poder probar el caso de libro agotado.
+- **Las portadas.** Son 8 archivos SVG en `public/covers/`, una por categoría, como pide el ADR-0004 ("pocas imágenes repetidas"). Se sirven desde la propia app, sin depender de internet.
+- **Usuarios y pedidos.** Cada usuario de `users.js` tiene ahora un `address` (direcciones inventadas). Cada pedido de `orders.js` tiene un `status`: `"entregado"`, salvo el pedido #8, que va como `"enviado"`.
+
+**Cómo funciona el script (para el vídeo)**
+- Usa un generador aleatorio **con semilla** (mulberry32, con semilla 16). Ejecutarlo dos veces da exactamente el mismo archivo; lo comprobé con md5.
+- Cada categoría elige **una sola vez** el tema, el lugar o el personaje, y lo usa en el título y en la sinopsis. Así los dos cuentan lo mismo.
+- Arregla la gramática española: "de el" pasa a "del", "a el" a "al", y "funciona" a "funcionan" cuando el tema va en plural.
+- Si una categoría se queda sin títulos nuevos, se detiene con un error en lugar de colgarse.
+
+**En la primera versión hubo errores, que corregí antes de dártela**
+- Títulos y sinopsis que no cuadraban: "Una historia de los mercados" tenía una sinopsis sobre la moneda.
+- Fallos de gramática: "Introducción a el sueño", "Cómo funciona las vacunas", "Canciones para frontera".
+- Riesgo de bucle infinito en Fantasía, que tenía menos títulos posibles que libros.
+
+**Comprobado**
+- 500 ids, títulos e ISBN distintos, y el esquema completo en todos los libros.
+- Ningún "de el" ni "a el" en títulos ni sinopsis.
+- Los 8 pedidos cuadran con el catálogo: mismos títulos, precios y totales.
+- `npm run lint` y `npm run build` pasan.
+- En el navegador:
+  - las 8 portadas cargan;
+  - el login con `pedro` lleva a `/profile` con sus 5 pedidos;
+  - la sesión guarda `address` y no guarda la contraseña;
+  - no hay errores en la consola.
+
+Para probar levanté un servidor temporal de Vite (el tuyo estaba apagado); ya lo apagué y borré su configuración.
+
+**A tener en cuenta**
+- Los libros todavía no se ven en ninguna página: los mostrará la `Home` de Alvaro. Por eso tampoco cambia el tamaño del build.
+- `address` y `status` ya están en los datos, pero el Perfil no los muestra. No lo pediste.
+- `docs/prompts-ia.md` sigue con cambios del hook de la otra sesión y no entra en el commit.
+
+¿Hago commit y push de `feature/datos-completos`, o prefieres revisarla antes?
+
+</details>
+<!-- respuesta:fin -->
