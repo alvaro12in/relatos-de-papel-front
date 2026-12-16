@@ -3,16 +3,17 @@ import { books as allBooks } from "../data/books.js";
 
 // Contrato del plan: useBooks(query) -> { books, loading }, filtra solo por título sin distinguir mayúsculas.
 export const useBooks = (query = "") => {
-  const [loading, setLoading] = useState(false);
+  const [loadedQuery, setLoadedQuery] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
     const timerId = setTimeout(() => {
-      setLoading(false);
+      setLoadedQuery(query);
     }, 150);
 
     return () => clearTimeout(timerId);
   }, [query]);
+
+  const loading = loadedQuery !== query;
 
   const filteredByTitle = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
