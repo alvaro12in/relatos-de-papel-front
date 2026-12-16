@@ -3,21 +3,27 @@ export const BOOK_FORMATS = {
   DIGITAL: "digital",
 };
 
-const SAMPLE_REVIEW_POOL = [
+const SAMPLE_REVIEWS = [
   {
+    id: "review-1",
     author: "Marta Ceballos",
+    rating: 5,
     comment:
       "La edición llegó muy bien cuidada y con una calidad de lectura excelente. Una historia que atrapa desde la primera página.",
     date: "2026-10-14",
   },
   {
+    id: "review-2",
     author: "Diego Navarro",
+    rating: 4.5,
     comment:
       "Imprescindible en cualquier estantería. Muy buena relación calidad-precio y una narrativa impecable.",
     date: "2026-11-02",
   },
   {
+    id: "review-3",
     author: "Javier Morales",
+    rating: 5,
     comment:
       "Una obra sólida y muy bien estructurada. Totalmente recomendable para quienes disfrutan del género.",
     date: "2026-09-19",
@@ -169,25 +175,10 @@ export const getBookReviews = (book) => {
   if (!book) return [];
   if (Array.isArray(book.reviews)) return book.reviews;
 
-  const baseRating = Number(book.rating ?? 0);
-  if (!baseRating) return [];
+  const numericId = Number(book.id);
+  if (!Number.isNaN(numericId) && numericId % 2 !== 0) {
+    return [SAMPLE_REVIEWS[0], SAMPLE_REVIEWS[2]];
+  }
 
-  const seed = Number(book.id ?? 1);
-  const count = (seed % 2) + 1;
-
-  return Array.from({ length: count }, (_, index) => {
-    const template = SAMPLE_REVIEW_POOL[(seed + index) % SAMPLE_REVIEW_POOL.length];
-    const score =
-      index === 0
-        ? Math.min(5, Math.round(baseRating * 2) / 2)
-        : Math.max(3, Math.round((baseRating - 0.2) * 2) / 2);
-
-    return {
-      id: `${book.id}-review-${index + 1}`,
-      author: template.author,
-      rating: score,
-      comment: template.comment,
-      date: template.date,
-    };
-  });
+  return SAMPLE_REVIEWS.slice(0, 2);
 };
