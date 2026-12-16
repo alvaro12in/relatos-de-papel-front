@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useBook } from "../../hooks/useBook.js";
 import { formatearPrecio } from "../../utils/formato.js";
@@ -23,11 +23,9 @@ const BookDetail = () => {
   const { book, loading } = useBook(bookId);
 
   // Solo se usa si el libro declara ambos formatos en un array; si no, manda el formato único del libro.
-  const [selectedFormat, setSelectedFormat] = useState(null);
-
-  useEffect(() => {
-    setSelectedFormat(null);
-  }, [bookId]);
+  const [formatSelection, setFormatSelection] = useState({ bookId, format: null });
+const selectedFormat =
+  formatSelection.bookId === bookId ? formatSelection.format : null;
 
   const availableFormats = useMemo(() => getAvailableFormats(book), [book]);
   const hasMultipleFormats = availableFormats.length > 1;
@@ -156,7 +154,7 @@ const BookDetail = () => {
                 <button
                   type="button"
                   aria-pressed={activeFormat === BOOK_FORMATS.PHYSICAL}
-                  onClick={() => setSelectedFormat(BOOK_FORMATS.PHYSICAL)}
+                  onClick={() => setFormatSelection({ bookId, format: BOOK_FORMATS.PHYSICAL })}
                   className={`cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 sm:text-sm ${getFormatTabClasses(
                     activeFormat === BOOK_FORMATS.PHYSICAL
                   )}`}
@@ -166,7 +164,7 @@ const BookDetail = () => {
                 <button
                   type="button"
                   aria-pressed={activeFormat === BOOK_FORMATS.DIGITAL}
-                  onClick={() => setSelectedFormat(BOOK_FORMATS.DIGITAL)}
+                  onClick={() => setFormatSelection({ bookId, format: BOOK_FORMATS.DIGITAL })}
                   className={`cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 sm:text-sm ${getFormatTabClasses(
                     activeFormat === BOOK_FORMATS.DIGITAL
                   )}`}
@@ -221,6 +219,7 @@ const BookDetail = () => {
 
             {/* Controles de compra según disponibilidad y formato */}
             <BookPurchaseActions
+              key={`${book.id}-${activeFormat}`}
               book={book}
               format={activeFormat}
               isAvailable={available}

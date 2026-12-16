@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {useState } from "react";
 import { useCart } from "../../hooks/useCart.js";
 import AddToCartButton from "../AddToCartButton/AddToCartButton.jsx";
 import { BOOK_FORMATS } from "../../utils/bookDetailHelpers.js";
@@ -9,11 +9,6 @@ const BookPurchaseActions = ({ book, format, isAvailable }) => {
   const [notifyRequested, setNotifyRequested] = useState(false);
 
   const maxStock = Math.max(1, Number(book?.stock ?? 1));
-
-  useEffect(() => {
-    setQuantity(1);
-    setNotifyRequested(false);
-  }, [book?.id, format]);
 
   if (!book) return null;
 

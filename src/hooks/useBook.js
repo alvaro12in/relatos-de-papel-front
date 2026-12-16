@@ -1,25 +1,26 @@
 import { useEffect, useState } from "react";
 import { books } from "../data/books.js";
 
-//bookId llega como string desde useParams() y devuelve { book, loading }.
+// bookId llega como string desde useParams() y devuelve { book, loading }.
 export const useBook = (bookId) => {
-  const [book, setBook] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState({ bookId: null, book: null });
 
   useEffect(() => {
-    setLoading(true);
-
     const timerId = setTimeout(() => {
       const numericId = Number(bookId);
       const foundBook =
-        books.find((item) => item.id === numericId || String(item.id) === String(bookId)) ?? null;
+        books.find(
+          (item) => item.id === numericId || String(item.id) === String(bookId)
+        ) ?? null;
 
-      setBook(foundBook);
-      setLoading(false);
+      setState({ bookId, book: foundBook });
     }, 150);
 
     return () => clearTimeout(timerId);
   }, [bookId]);
+
+  const loading = state.bookId !== bookId;
+  const book = loading ? null : state.book;
 
   return { book, loading };
 };

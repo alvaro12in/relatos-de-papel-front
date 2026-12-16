@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import {useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { books as allBooks } from "../data/books.js";
 import { useDebounce } from "./useDebounce.js";
@@ -25,19 +25,11 @@ export const useHomeCatalog = ({
   const [searchParams, setSearchParams] = useSearchParams();
   const urlCategory = resolveValidCategory(searchParams.get("category"));
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const selectedCategory = urlCategory;
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [showFullCatalog, setShowFullCatalog] = useState(false);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [sortBy, setSortBy] = useState("rating-desc");
-
-  // Sincroniza el estado si cambia la URL externamente (ej. clic en "Libros" del Header o botón Atrás)
-  useEffect(() => {
-    setSelectedCategory(urlCategory);
-    if (urlCategory) {
-      setShowFullCatalog(true);
-    }
-  }, [urlCategory]);
 
   const debouncedQuery = useDebounce(query, 300);
   const { books: booksByTitle, loading } = useBooks(debouncedQuery);
@@ -88,14 +80,12 @@ export const useHomeCatalog = ({
 
   const handleSelectCategory = (categoryName) => {
     const nextCategory = selectedCategory === categoryName ? null : categoryName;
-    setSelectedCategory(nextCategory);
     setFilters((prev) => ({ ...prev, author: "" }));
     setShowFullCatalog(true);
     syncCategoryInUrl(nextCategory);
   };
 
   const handleShowFullCatalog = () => {
-    setSelectedCategory(null);
     setFilters((prev) => ({ ...prev, author: "" }));
     setShowFullCatalog(true);
     syncCategoryInUrl(null);
@@ -121,7 +111,6 @@ export const useHomeCatalog = ({
 
   const handleReturnToFeatured = () => {
     setQuery("");
-    setSelectedCategory(null);
     setShowFullCatalog(false);
     setFilters(INITIAL_FILTERS);
     setSortBy("rating-desc");
