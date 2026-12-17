@@ -14,9 +14,9 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(leerSesion);
 
   // login y guarda usuario en sessionstorage
-  const login = (username, password) => {
+  const login = (email, password) => {
     const encontrado = users.find(
-      (u) => u.username === username && u.password === password
+      (u) => u.email === email && u.password === password
     );
     if (!encontrado) return false;
 
