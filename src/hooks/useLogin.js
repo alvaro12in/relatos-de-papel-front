@@ -14,26 +14,24 @@ export const useLogin = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (username, password) => {
+  const handleLogin = async (email, password) => {
     setError("");
 
-    if (!username.trim() || !password.trim()) {
-      setError("Escribe tu usuario y tu contraseña.");
+    if (!email.trim() || !password.trim()) {
+      setError("Escribe tu correo y tu contraseña.");
       return;
     }
 
     setLoading(true);
     await new Promise((resolve) => setTimeout(resolve, ESPERA_MS));
-    const correcto = login(username.trim(), password);
+    const correcto = login(email.trim().toLowerCase(), password);
     setLoading(false);
 
     if (!correcto) {
-      setError("Usuario o contraseña incorrectos.");
+      setError("Correo o contraseña incorrectos.");
       return;
     }
 
-    // Vuelve a la ruta protegida que dejó PrivateRoute en state.from; si no hay, al perfil.
-    // replace: el formulario de login no queda en el historial.
     navigate(location.state?.from ?? "/profile", { replace: true });
   };
 

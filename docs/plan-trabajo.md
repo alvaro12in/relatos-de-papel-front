@@ -106,7 +106,7 @@ export const orders = [{ id, userId, date, items: [{ bookId, title, quantity, pr
 ```js
 const { user, login, logout } = useContext(AuthContext);
 user                       // null o el usuario SIN la contraseña
-login(username, password)  // → true si coincide con users.js; guarda en sessionStorage
+login(email, password)     // → true si el correo y la contraseña coinciden con users.js; guarda en sessionStorage
 logout()                   // borra user y sessionStorage
 ```
 
@@ -128,7 +128,7 @@ count                 // suma de quantity (para el icono del Header)
 | `useBooks(query)` | Alvaro | `→ { books, loading }`, filtra **solo por título**, sin distinguir mayúsculas | `Home` |
 | `useDebounce(value, delay)` | Alvaro | `→ debouncedValue` | `Home` / `useBooks` |
 | `useBook(bookId)` | Alvaro | `→ { book, loading }`; `bookId` llega como **string** de `useParams` | `BookDetail` |
-| `useLogin()` | Pedro | `→ { handleLogin(username, password), error, loading }`; si va bien, `navigate(location.state?.from ?? "/profile")` | `Login` |
+| `useLogin()` | Pedro | `→ { handleLogin(email, password), error, loading }` (el correo se compara en minúsculas); si va bien, `navigate(location.state?.from ?? "/profile")` | `Login` |
 | `useCart()` | Xosed | `= useContext(CartContext)` | `CartPanel`, `AddToCartButton`, `Header`, `Checkout` |
 | `<CartPanel />` | Xosed | Sin props. Lista `CartItem`, total, botón **Eliminar** por libro y botón **Ir al checkout** | Alvaro lo pone en `Home` y en `BookDetail` |
 | `<AddToCartButton book={book} />` | Xosed | Llama a `addToCart(book)` | Alvaro lo pone **solo** en `BookDetail` |

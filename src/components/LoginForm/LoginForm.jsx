@@ -3,7 +3,7 @@ import { useLogin } from "../../hooks/useLogin.js";
 
 // Formulario controlado: los dos campos viven en un solo useState con forma de objeto.
 const LoginForm = () => {
-  const [form, setForm] = useState({ username: "", password: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const { handleLogin, error, loading } = useLogin();
 
   // Un solo manejador para todos los campos: el atributo name dice cuál cambió.
@@ -14,7 +14,7 @@ const LoginForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault(); // sin esto, el navegador recargaría la página al enviar
-    handleLogin(form.username, form.password);
+    handleLogin(form.email, form.password);
   };
 
   return (
@@ -24,19 +24,19 @@ const LoginForm = () => {
     >
       <h1 className="text-2xl font-bold text-amber-900">Inicia sesión para continuar</h1>
       <p className="text-sm text-stone-500">
-        Entra con tu usuario para ver tu perfil y finalizar tus compras. Los libros de tu carrito se
+        Entra con tu correo para ver tu perfil y finalizar tus compras. Los libros de tu carrito se
         conservarán.
       </p>
 
       <label className="flex flex-col gap-1.5 text-sm font-semibold text-stone-600">
-        Usuario
+        Correo electrónico
         <input
-          type="text"
-          name="username"
-          value={form.username}
+          type="email"
+          name="email"
+          value={form.email}
           onChange={handleChange}
-          autoComplete="username"
-          placeholder="tu usuario"
+          autoComplete="email"
+          placeholder="nombre@correo.com"
           className="h-12 rounded-md border border-stone-300 px-3 text-base font-normal text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:outline-none"
         />
       </label>
