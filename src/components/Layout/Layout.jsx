@@ -2,8 +2,6 @@ import { Outlet } from "react-router";
 import Header from "../Header/Header.jsx";
 import Footer from "../Footer/Footer.jsx";
 
-// Marco común de todas las vistas: el router pinta la vista de la ruta
-// actual en el lugar del <Outlet />.
 const Layout = () => {
   return (
     <div className="flex min-h-screen flex-col">

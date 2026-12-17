@@ -1,226 +1,15 @@
-z# Prompts enviados a la IA (Claude Code)
+# Prompts enviados a la IA (Claude Code)
 
 Registro automático con dos hooks de Claude Code: `.claude/hooks/guardar_prompt.py` añade aquí
 cada prompt en cuanto se envía, y `.claude/hooks/guardar_respuesta.py` añade debajo la respuesta
 de Claude (plegada en «Respuesta de Claude») cuando termina. La valoración (✅ / 🟡 / ❌) se anota en
 [`uso-ia.md`](uso-ia.md).
 
-> Los prompts 1 a 5 se añadieron a mano después, porque se enviaron antes de que existiera el hook.
-> Los prompts 21 a 29 son de un fork de la sesión (`c181bea0`) en el que el registro automático estaba desactivado; se añadieron a mano después, solo los que llevaron a decisiones.
+> Aquí solo quedan los prompts que sirvieron para construir el proyecto (código, datos, estilos, documentación y despliegue). Los de contexto, dudas y órdenes de git se quitaron para el vídeo y los que quedan se renumeraron del 1 al 12 en orden cronológico. La valoración de todos sigue en `uso-ia.md`, de donde salen las cifras.
+
+> Los prompts 3 y 4 son de un fork de la sesión (`c181bea0`) en el que el registro automático estaba desactivado: se añadieron a mano después, con la hora real del mensaje. Los prompts 10 a 12 son de Alvaro, con Gemini, y los añadió él.
 
 ## Prompt 1
-- **Fecha:** 2026-12-12 (retroactivo)
-- **Quién:** pbooox
-- **Sesión:** `retroactivo`
-
-```text
-necesito que puedas leer mi convesacion de clases de fullstack de la maestria para que tengas contexto de lo que debemos hacer
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-No encontré la conversación de tus clases en ninguno de los sitios a los que tengo acceso:
-
-- **Wispr Flow**: solo hay una reunión sobre microfrontends del trabajo, nada de la maestría.
-- **Google Drive**: solo aparecen las convocatorias de "Asesor full stack" de 2025.
-- **Notion**: no hay nada relacionado.
-- **Carpetas locales** (Descargas, Documentos y este repo): no hay ningún archivo de clases ni transcripciones.
-
-Hay varias formas de pasármela:
-
-1. **Si es un archivo** (PDF, .txt, .docx, una transcripción exportada), guárdalo dentro del proyecto, por ejemplo en `docs/clases/`, o dime su ruta y lo leo.
-2. **Si es un documento de Google Drive o Docs**, pásame el enlace o el título exacto.
-3. **Si es una grabación de Wispr Flow** que tienes compartida, pásame el enlace `notes.wisprflow.ai/shared/...`.
-4. **Si es un chat de claude.ai** u otro asistente, no puedo abrirlo directamente. Puedes exportarlo o copiar y pegar aquí el contenido.
-
-En cuanto la tenga, te hago un resumen de lo que pide el profesor y lo comparo con lo que ya está en `CLAUDE.md` para ver si falta algo.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 2
-- **Fecha:** 2026-12-12 (retroactivo)
-- **Quién:** pbooox
-- **Sesión:** `retroactivo`
-
-```text
-@"/home/pboox/iCloud/Obsidian/Maestriaa/"
-esta es mi carpeta de maestria puedes leer mis clases de full stack y la actividad 1
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya leí el enunciado, la nota de la A1 y las clases 03 y 04. Ahora guardo dónde está tu vault para próximas sesiones y te resumo lo que encontré.
-
-Ya tengo el contexto. Leí el enunciado oficial (`Enunciado con integrantes.docx`), tu nota de la A1, el MOC y las clases 01 a 06, con más detalle la 03 (hooks) y la 04 (React Router y presentación de la A1).
-
-#### Lo que ya cubre el `CLAUDE.md` del proyecto
-Las vistas, la rúbrica, las rutas, `AuthContext` y `CartContext`, `PrivateRoute` con `state.from` y `replace`, `sessionStorage`, el orden alerta → vaciar → redirigir, y que solo se añade al carrito desde la vista de libro. Todo coincide con el enunciado y con lo que se dijo en clase.
-
-#### Lo que aportan tus apuntes y todavía no está en el proyecto
-**Entrega**:
-- Un único **.7z** (ni zip ni rar) con el proyecto **sin `node_modules`**, un **TXT con la URL** de Vercel y la **tabla de integrantes** rellenada. El enunciado pide entregar esa tabla junto con lo demás.
-- La entregan Pedro y Alvaro como portavoces, los dos con **exactamente lo mismo**. El grupo tiene que estar registrado en "Equipos" o no se evalúa.
-- El vídeo va por **OneDrive corporativo (@comunidadunir) con enlace público**. No valen Google Drive, YouTube ni MEGA. Conviene comprobar el enlace en una ventana de incógnito.
-- No se entrega el repositorio, solo lo que se sube a Moodle.
-
-**Videomemoria (máximo 20 min, participan todos)** en este orden:
-1. Los componentes y el enrutador.
-2. Los hooks: cuáles se usan y en qué componente, y qué aporta el custom hook.
-3. Arranque en local y recorrido por las vistas, destacando el CSS.
-4. El proyecto funcionando en Vercel.
-5. El uso de IA con sus métricas (% de respuestas correctas e incorrectas, líneas generadas y tiempo ahorrado).
-
-**Detalles de clase que conviene tener presentes**:
-- Los ~500 libros son orientativos ("si son 499 no pasa nada") y se refieren solo a los libros, no a usuarios ni pedidos.
-- Los tests se pueden añadir, pero no puntúan.
-- El diseño no se puntúa, salvo colores que "hagan doler los ojos".
-- El enunciado dice React Router v6 y en clase pidió la última, v7. Usar v7 está bien.
-- En clase aceptó un toast, pero el documento pide **`window.alert`**. Lo seguro es la alerta, y se puede añadir un toast además.
-- El profesor avisó de que el examen incluye preguntas "chupadas" para quien hizo la actividad de verdad. Por eso es importante que entiendas cada pieza, y por eso te explico antes y después de cada cambio.
-
-**Una conexión entre asignaturas**: según la Clase 01, el front debería seguir los wireframes de la A1 de Plataformas, que estáis haciendo en Penpot y siguen pendientes. Si los terminas antes de maquetar, los puedo usar como referencia visual.
-
-#### Recordatorio de fechas
-Hoy es 12 de diciembre y la entrega es el **18**: quedan 6 días. El repositorio solo tiene el proyecto base, así que lo siguiente sería crear los datos de prueba, los contextos y las rutas.
-
-También guardé en mi memoria dónde está tu vault de Obsidian, para no tener que buscarlo en próximas sesiones.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 3
-- **Fecha:** 2026-12-12 (retroactivo)
-- **Quién:** pbooox
-- **Sesión:** `retroactivo`
-
-```text
-lo que necesito es que puedas tener contexto de lo que puedes y no puedes hacer. ya que en teoria no me puedes yaudar a escribir el codigo no?
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-No exactamente. Tus apuntes y el enunciado **no prohíben** que te ayude a escribir código. Lo que el profe pide es que la IA no haga la actividad entera mientras tú solo miras.
-
-#### Lo que dicen tus fuentes
-| Fuente | Qué dice |
-|---|---|
-| **Enunciado oficial** | El uso de IA es **obligatorio**. Pide expresamente usarla para **todo el CSS** y para los **datos de prueba** (el catálogo), y que en el vídeo indiques las **"líneas de código generadas con IA"**. Es decir, cuenta con que la IA escriba código. |
-| **Clase 01** | "Usar IA en las actividades **no se penaliza**; lo que se penaliza es entregar algo mal hecho." |
-| **Clase 02** | Si usas *skills* o agentes, basta con describir qué hacen; no hace falta pegar cada prompt. |
-| **Clase 03** | Puedes pedirle a la IA que te haga preguntas sobre el código, pero "tú eres quien responde por el código" y "la IA se equivoca con mucha seguridad". |
-| **Clase 04** | Usarla "en modo **valida, sugiere, explícame**, no en modo hazme". El examen (tipo test, sin IA, leyendo código) trae preguntas fáciles para quien hizo la actividad: "si la IA te la hace entera, se nota". |
-
-#### Lo que yo haría con eso
-**Puedo hacerlo yo, porque el enunciado lo pide:**
-- Los **~500 libros**, usuarios y pedidos de prueba en `src/data/`.
-- **Todo el CSS** y la línea visual, explicándote las reglas que valga la pena contar en el vídeo.
-- La configuración de Vercel, el `.gitignore` y el empaquetado del `.7z`.
-- Revisar tu código, encontrar errores y explicarte por qué fallan.
-
-**Lo escribes tú con mi guía, o lo escribo yo en piezas pequeñas que tú revisas y sabes explicar:**
-- `AuthContext`, `CartContext` y `PrivateRoute`.
-- Los custom hooks (`useBooks`, `useLogin`…), que valen 1 punto y salen en el vídeo.
-- El router, las vistas y la lógica del checkout (alerta → vaciar → redirigir).
-
-Esa segunda parte es la que te van a preguntar en el examen y en el vídeo. Ahí el riesgo no es que te penalicen por usar IA, sino no saber explicarla.
-
-#### Lo que no puedo hacer
-- Grabar el vídeo, entregar en Moodle, registrar el grupo en "Equipos" o subir el vídeo a OneDrive. Eso os toca a vosotros.
-- Inventar las métricas de IA: las sacamos del registro real en `docs/uso-ia.md`.
-- Responder por ti en el examen, así que lo importante es que entiendas cada pieza.
-
-Sobre cómo repartir el trabajo hay dos opciones:
-- **Modo mixto**: yo genero los datos y el CSS, y la lógica de React la escribo en piezas pequeñas que te explico.
-- **Tú escribes, yo guío**: tú escribes la lógica de React y yo te digo qué poner, reviso lo que haces y te corrijo.
-
-Te recomiendo el modo mixto por el poco tiempo que queda: la entrega es el 18.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 4
-- **Fecha:** 2026-12-12 (retroactivo)
-- **Quién:** pbooox
-- **Sesión:** `retroactivo`
-
-```text
-Modo mixto
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya está fijado el modo mixto. Añadí la sección **"Modo mixto"** dentro de "Forma de trabajar" en [CLAUDE.md](CLAUDE.md), así que en cualquier sesión futura trabajaré así:
-
-- **Lo escribo yo directamente**: los datos de prueba (~500 libros, usuarios y pedidos), el CSS y la configuración (Vercel, `.gitignore`, el `.7z`).
-- **Lo escribo yo, una pieza cada vez**: los contextos, `PrivateRoute`, los custom hooks, el router, las vistas y el checkout. Antes de cada pieza te explico qué voy a hacer y por qué. Después te resumo qué hooks usa y de dónde viene el estado, y te dejo **una pregunta tipo examen** para que compruebes que lo entiendes. No paso a la siguiente pieza hasta que hayas revisado la anterior.
-- **No hago**: el vídeo, la entrega en Moodle, el registro del grupo ni las métricas de IA. Las métricas salen del registro real.
-
-El cambio está en `main` y todavía no tiene commit. No lo apunté en `docs/uso-ia.md` porque es documentación, no código, datos ni estilos. Si quieres que cuente también, lo añado.
-
-Cuando quieras empezar, lo primero serían los datos de prueba en `src/data/`, en una rama `feature/mock-data`.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 5
-- **Fecha:** 2026-12-12 (retroactivo)
-- **Quién:** pbooox
-- **Sesión:** `retroactivo`
-
-```text
-tambien necesito que vayas guardando cada prompt que hagamos para que podamos agregarlo a la tarea
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Pruebo el script con un prompt simulado, en una carpeta temporal para no ensuciar el proyecto:
-
-Veo que el hook ya funciona en vivo: tu mensaje se guardó como "Prompt 6" en `docs/prompts-ia.md`. Termino de comprobar el script y después creo la carpeta de ADRs.
-
-La v8 instalada mantiene toda la API declarativa (`BrowserRouter`, `Routes`, `Link`, `Navigate`…), así que la decisión sigue siendo válida. Corrijo la versión en el ADR y en CLAUDE.md:
-
-Las dos cosas están listas: el registro automático de prompts ya funciona y la carpeta `docs/` tiene los ADR con las decisiones que hemos tomado. Todavía no hay nada commiteado.
-
-#### Registro automático de prompts
-Ahora cada mensaje que envíes en este proyecto se guarda solo en [docs/prompts-ia.md](docs/prompts-ia.md), con número, fecha, quién lo envió y el texto literal. Ya está funcionando: tu último mensaje, el de la carpeta de ADRs, se guardó como Prompt 6.
-
-- **Cómo funciona**: es un *hook* de Claude Code, una orden que la aplicación ejecuta sola cada vez que envías un mensaje. Está configurado en [.claude/settings.json](.claude/settings.json) y lanza el script [.claude/hooks/guardar_prompt.py](.claude/hooks/guardar_prompt.py). No depende de que yo me acuerde.
-- Los prompts 1 a 5 los añadí a mano, marcados como "retroactivo", porque se enviaron antes de que existiera el hook.
-- Como la configuración se sube al repositorio, si Alvaro o Xosed usan Claude Code en este proyecto, sus prompts también se guardan con su nombre de git.
-- La valoración de cada prompt (✅/🟡/❌, correcciones, líneas y tiempo ahorrado) va en [docs/uso-ia.md](docs/uso-ia.md), que ya tiene 4 filas. De ahí saldrán las métricas del vídeo.
-
-#### Carpeta de decisiones
-- [docs/README.md](docs/README.md): índice de toda la documentación.
-- [docs/adr/README.md](docs/adr/README.md): qué es un ADR, cómo añadir uno y el índice. La plantilla está en `0000-plantilla.md`.
-- ADRs de las decisiones que ya están tomadas:
-  - **0001**: React 19 + Vite + React Router en modo declarativo.
-  - **0002**: Context API con `AuthContext` y `CartContext`.
-  - **0003**: `PrivateRoute`, sesión en `sessionStorage` y carrito en `localStorage`.
-  - **0004**: datos de prueba y el esquema que se reutilizará en la A2.
-  - **0005**: modo mixto de IA y registro de prompts.
-- En [CLAUDE.md](CLAUDE.md) añadí que consulte los ADR antes de proponer algo que los contradiga, y que cree uno nuevo cada vez que decidamos algo.
-
-#### Dos cosas que encontré al revisar el proyecto
-- **El proyecto usa React Router 8.5.4, no la v7** que decía CLAUDE.md. Comprobé que la v8 sigue teniendo `BrowserRouter`, `Routes`, `Link`, `Navigate`, etc., así que no cambia nada de lo visto en clase. Corregí CLAUDE.md y el ADR-0001. En el vídeo conviene mencionar que el enunciado dice v6 y que usamos la última porque el profesor la pidió.
-- **No existe `vercel.json`**, aunque CLAUDE.md decía que sí. Sin ese archivo, en Vercel recargar una ruta como `/books/3` da error 404. Lo creo cuando lleguemos al despliegue; por ahora lo dejé anotado en CLAUDE.md y en el ADR-0001.
-
-Antes de entregar, revisa `docs/prompts-ia.md`, porque guarda literalmente todo lo que se escribe en los prompts, incluido cualquier dato que se escriba por error.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 6
 - **Fecha:** 2026-12-12 13:22
 - **Quién:** pbooox
 - **Sesión:** `6c404cef`
@@ -229,366 +18,9 @@ Antes de entregar, revisa `docs/prompts-ia.md`, porque guarda literalmente todo 
 agrega una carpeta de docs para que podamos recurir a la informacion que tiene nuestros adr y desiciones
 ```
 
-> La respuesta está en el **Prompt 5**: este mensaje se envió mientras Claude seguía trabajando en ese turno y se respondió dentro de él.
+> La respuesta llegó dentro del turno anterior: este mensaje se envió mientras Claude seguía trabajando y se respondió ahí.
 
-## Prompt 7
-- **Fecha:** 2026-12-12 13:33
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit the working tree changes with a sensible message.
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Hice el commit en una rama nueva, `chore/docs-ia-adr`, porque CLAUDE.md pide trabajar en ramas y no directamente en `main`. El commit es:
-
-**`e5e7528` chore: registro automático de prompts de IA y ADRs del proyecto**
-
-Incluye estos 14 archivos:
-- `.claude/settings.json` y `.claude/hooks/guardar_prompt.py`: el hook que guarda los prompts.
-- `docs/prompts-ia.md` y `docs/uso-ia.md`: los registros para el criterio 6.
-- `docs/README.md` y `docs/adr/`: la plantilla, el índice y los ADR-0001 a 0005.
-- `CLAUDE.md`: el modo mixto, el enlace a los ADR, la versión correcta de React Router (8.5) y el aviso de que falta `vercel.json`.
-
-El árbol de trabajo queda limpio. La rama solo existe en tu equipo: no está subida a GitHub ni fusionada en `main`.
-
-Como el hook añade cada prompt nuevo a `docs/prompts-ia.md`, ese archivo aparecerá modificado después de cada mensaje. Es lo esperado: se incluirá en el commit de cada tarea.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 8
-- **Fecha:** 2026-12-12 13:40
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-estas guardando cada prompt no?
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Sí, se guardan todos. Lo acabo de comprobar en [docs/prompts-ia.md](docs/prompts-ia.md):
-
-- **Prompt 6**: "agrega una carpeta de docs para que podamos recurir a la informacion…"
-- **Prompt 7**: "Commit the working tree changes with a sensible message."
-- **Prompt 8**: "estas guardando cada prompt no?", que es este mensaje.
-
-Lo guarda el hook en cuanto pulsas enviar, antes de que yo lo lea, así que no depende de que yo me acuerde.
-
-Hay dos detalles que conviene saber:
-- **El Prompt 7 se guardó aunque lo envió un botón de la app y no lo escribiste tú.** El hook registra todo lo que llega como mensaje tuyo. Para el vídeo puedes dejarlo tal cual o marcarlo como "acción de la app" en `uso-ia.md`.
-- **`docs/prompts-ia.md` aparece como modificado después de cada mensaje.** Es lo esperado. Esos cambios se incluirán en el commit de la próxima tarea.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 9
-- **Fecha:** 2026-12-12 13:41
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-luego vamos a quitar los prompts que no nos sirven
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Sí, se puede. Al final tendrá más sentido mostrar en el vídeo solo los prompts útiles. Antes de borrar nada, ten en cuenta dos cosas.
-
-**1. El hook volvería a usar números ya asignados.** Ahora numera contando cuántos prompts hay en el archivo. Si tenemos 8 y borras 2, el siguiente se llamaría "Prompt 7", y ya existe uno con ese número. Además, `uso-ia.md` cita los prompts por número, así que esas referencias quedarían mal. La solución es pequeña: que tome el número más alto que haya y le sume 1. Así los números no se repiten aunque haya huecos.
-
-**2. Las métricas del vídeo hay que calcularlas antes de borrar.** El enunciado pide el % de respuestas correctas, parciales e incorrectas. Si quitas los prompts que salieron mal, los porcentajes quedan inflados, y eso es justo lo que el profe dijo que "se nota". Te propongo este orden:
-1. Al terminar el proyecto, calculamos las métricas con todos los prompts desde `uso-ia.md`.
-2. Después limpiamos `prompts-ia.md` para el vídeo, dejando los representativos.
-
-En `uso-ia.md` no se borra nada, porque es el registro honesto del que salen las cifras.
-
-También tendré que cambiar la regla de CLAUDE.md que dice "no edites `prompts-ia.md`", para que permita esa limpieza final.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 10
-- **Fecha:** 2026-12-12 13:42
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, corrígelo
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Funciona bien. Después de quitar el 2 y el 3, el nuevo prompt se numeró como 11 y no como 9, que ya existía. Con un archivo vacío empieza en 1. Ahora ajusto la regla de CLAUDE.md:
-
-Ya está corregido: aunque borres prompts, el hook no repetirá números.
-
-**El cambio** está en [.claude/hooks/guardar_prompt.py](.claude/hooks/guardar_prompt.py). Antes el número del prompt nuevo era cuántos había en el archivo más uno. Ahora el script busca el número más alto que haya y le suma 1. Así, si borras los prompts 2 y 3, el siguiente sigue siendo el que toca y no vuelve a usar un número que ya existe.
-
-**La prueba**: hice una copia del registro y le quité los prompts 2 y 3. Quedaron los números 1, 4, 5, 6, 7, 8, 9 y 10, y el prompt nuevo se guardó como **11**. Con el código anterior habría salido 9, que ya existía. También comprobé que con un archivo vacío empieza en 1. Tu registro real no se tocó en la prueba.
-
-**En [CLAUDE.md](CLAUDE.md)** cambié la regla. Ahora se permite limpiar `prompts-ia.md` al final del proyecto y solo cuando tú lo pidas, siempre después de calcular las métricas del criterio 6 con todos los prompts. En `uso-ia.md` no se borra nada.
-
-**En [docs/uso-ia.md](docs/uso-ia.md)** añadí el registro 5, marcado como 🟡 parcial. El fallo venía de mi primera versión del hook y lo detecté al hablar de la limpieza, así que es honesto contarlo como una corrección.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 11
-- **Fecha:** 2026-12-12 13:43
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit the working tree changes with a sensible message.
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Hice el commit en la rama `chore/docs-ia-adr`:
-
-**`133b059` fix: el hook de prompts numera con el máximo + 1**
-
-Incluye el cambio del script, la regla de limpieza en CLAUDE.md, la fila 5 de `uso-ia.md` y los prompts nuevos de `prompts-ia.md`. El árbol de trabajo queda limpio.
-
-La rama tiene ahora dos commits, `e5e7528` y `133b059`. Siguen solo en tu equipo: no están subidos a GitHub ni fusionados en `main`.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 12
-- **Fecha:** 2026-12-12 13:44
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-<create-pr-command>
-## Overview
-
-Create a pull request for the changes in this session, ready for review (not a draft).
-
-## Steps
-
-1. Check for uncommitted changes. If any exist, stage and commit them with a message that describes what changed and why.
-2. Push the branch to the remote.
-3. Open the PR with `gh pr create`. Do not pass `--draft`: the user chose “Create PR”, not “Create draft PR”, for this request, and that explicit choice overrides any saved memory, standing instruction, or earlier plan to open it as a draft. When the target below names a base branch and that branch exists on origin (`git ls-remote --heads origin <base>`), pass it with `--base`; otherwise leave `--base` off and let gh infer it. Write a title that summarizes the change and a body that covers what changed, why, and anything a reviewer should know. If the repo has a PR template, follow it.
-4. Report the PR URL when done. Wrap the URL in a `<pr-created>` tag on its own line so the UI can render a live status card, like this: `<pr-created>https://github.com/owner/repo/pull/123</pr-created>`
-
-If an open PR already exists for this branch, push any new commits and report the existing URL wrapped in the same `<pr-created>` tag instead of creating a duplicate, and leave that PR's draft or ready state as it is.
-
-## Target
-
-Repository: pbooox/relatos-de-papel-front
-Branch: chore/docs-ia-adr
-Base branch: main
-Working directory: /home/pboox/WebstormProjects/relatos-de-papel-front
-</create-pr-command>
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-No está instalado `gh`. Primero hago el commit del prompt que acaba de guardar el hook y subo la rama:
-
-Subí la rama `chore/docs-ia-adr` a GitHub con sus tres commits, pero **no pude crear el pull request**: `gh`, la herramienta de línea de comandos de GitHub, no está instalada en tu equipo. El tercer commit solo guarda en el registro el prompt de esta petición.
-
-Puedes abrirlo tú en un minuto desde este enlace:
-https://github.com/pbooox/relatos-de-papel-front/pull/new/chore/docs-ia-adr
-
-Comprueba que la base sea `main` y no lo marques como borrador. Te dejo el título y la descripción para copiar:
-
-**Título:**
-```
-Registro automático de prompts de IA y ADRs del proyecto
-```
-
-**Descripción:**
-```markdown
-## Qué cambia
-- **Registro automático de prompts** (criterio 6 de la rúbrica): un hook `UserPromptSubmit` de Claude Code (`.claude/settings.json` → `.claude/hooks/guardar_prompt.py`) guarda cada prompt en `docs/prompts-ia.md` con número, fecha y autor (`git user.name`). Numera con el máximo + 1, así que se pueden borrar prompts sin repetir números.
-- **`docs/uso-ia.md`**: valoración de cada uso de la IA (✅/🟡/❌, correcciones, líneas, tiempo ahorrado), de donde saldrán las métricas del vídeo.
-- **`docs/adr/`**: plantilla, índice y ADR-0001 a 0005 (stack, Context API, rutas privadas y persistencia, datos mock y esquema, modo mixto de IA).
-- **`CLAUDE.md`**: modo mixto de trabajo con la IA, enlace a los ADR, corrección de la versión de React Router (el proyecto usa la 8.5, no la v7) y aviso de que falta `vercel.json`.
-
-## Para quien revise
-- Si usáis Claude Code en este repo, vuestros prompts también se guardarán en `docs/prompts-ia.md` con vuestro nombre de git.
-- No hay cambios de código de la app; `npm run build` no se ve afectado.
-- Pendiente aparte: crear `vercel.json` antes de desplegar.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```
-
-Si quieres que yo pueda crear los PR en el futuro, instala `gh` e inicia sesión con tu cuenta. Puede que tengas que añadir antes el repositorio de GitHub CLI a apt:
-
-```bash
-sudo apt install gh
-```
-
-```bash
-gh auth login
-```
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 13
-- **Fecha:** 2026-12-12 13:45
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-necesito que agregues una condicion que no agregues el generado con claude. yo ire haciendo los pr
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya no añadiré "🤖 Generated with Claude Code" a los PR, y los PR los abrirás tú. Lo dejé configurado de dos formas:
-
-- **En [.claude/settings.json](.claude/settings.json)** añadí `"attribution": { "pr": "" }`. Es la opción de Claude Code que quita esa línea de las descripciones de los PR. Funciona en todas las sesiones de este proyecto, también las de Alvaro y Xosed.
-- **En [CLAUDE.md](CLAUDE.md)** añadí una regla: los PR los abre Pedro. Yo no los creo salvo que me lo pidas en ese momento. Cuando una rama esté lista, la subo si me lo pides y te preparo el título y la descripción para copiar, sin ninguna atribución a Claude.
-
-También añadí la fila 6 en `docs/uso-ia.md`.
-
-Si todavía no has creado el PR de `chore/docs-ia-adr`, borra la última línea de la descripción que te pasé antes, porque todavía la incluía.
-
-Los commits siguen terminando en `Co-Authored-By: Claude Opus 5.5`. No la quité porque pediste solo lo de los PR. Mantenerla deja constancia en el historial de qué se hizo con IA, lo que encaja con el criterio 6, aunque es decisión tuya.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 14
-- **Fecha:** 2026-12-12 13:46
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, quítala
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Listo: a partir de ahora los commits no llevan `Co-Authored-By: Claude…` y los PR no llevan "Generated with Claude Code". Ya está en vigor en esta sesión.
-
-**Lo que cambié:**
-- **[.claude/settings.json](.claude/settings.json)**: ahora tiene `"attribution": { "commit": "", "pr": "" }`. Como va en la configuración del proyecto, también se aplica a Alvaro y Xosed si usan Claude Code aquí.
-- **[CLAUDE.md](CLAUDE.md)**: una regla que prohíbe la atribución en los commits, junto a la de los PR.
-- **[ADR-0005](docs/adr/0005-uso-ia-modo-mixto.md)**: añadí la decisión. El uso de IA se documenta en `docs/uso-ia.md` y `docs/prompts-ia.md`, no en el historial de git, así que el criterio 6 sigue cubierto.
-- **`docs/uso-ia.md`**: amplié la fila 6 con este cambio.
-
-**Lo que no cambia:** los 3 commits que ya están en GitHub (`e5e7528`, `133b059` y el del prompt del PR) siguen teniendo la línea `Co-Authored-By`. Para quitarla habría que reescribir el historial de la rama y forzar la subida con `git push --force`. No lo hice porque es una acción delicada sobre algo ya publicado. Como la rama aún no está fusionada y nadie más trabaja sobre ella, se puede hacer si quieres.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 15
-- **Fecha:** 2026-12-12 13:46
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit the working tree changes with a sensible message.
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Hice el commit en la rama `chore/docs-ia-adr`, esta vez sin la línea `Co-Authored-By`:
-
-**`119ac34` chore: sin atribución a Claude en commits y PR; los PR los abre Pedro**
-
-Incluye `.claude/settings.json`, `CLAUDE.md`, el ADR-0005, `docs/uso-ia.md` y los prompts nuevos de `docs/prompts-ia.md`. El árbol de trabajo queda limpio.
-
-Este commit solo está en tu equipo: los tres anteriores ya están en GitHub, pero este todavía no. Si abres el PR después de subirlo, lo incluirá automáticamente.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 16
-- **Fecha:** 2026-12-12 13:47
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, súbela
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-La rama ya está subida: GitHub tiene `chore/docs-ia-adr` hasta el commit `119ac34`.
-
-Puedes abrir el PR aquí, con `main` como base:
-https://github.com/pbooox/relatos-de-papel-front/pull/new/chore/docs-ia-adr
-
-Para la descripción puedes usar la que te pasé antes, quitando la última línea "🤖 Generated with Claude Code". Añádele también un punto sobre el último commit:
-
-```markdown
-- **Sin atribución a Claude**: `attribution.commit` y `attribution.pr` vacíos en `.claude/settings.json`; el uso de IA se documenta en `docs/`, no en git. Los PR los abre Pedro.
-```
-
-El hook guardó tu mensaje "Sí, súbela" en `docs/prompts-ia.md`, así que ese archivo aparece modificado. No lo subí para no crear un commit solo por eso; irá en el commit de la próxima tarea.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 17
-- **Fecha:** 2026-12-12 13:52
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-dame la descripcion
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Aquí tienes la descripción completa, ya sin la línea de Claude e incluyendo el último commit:
-
-```markdown
-## Qué cambia
-- **Registro automático de prompts** (criterio 6 de la rúbrica): un hook `UserPromptSubmit` de Claude Code (`.claude/settings.json` → `.claude/hooks/guardar_prompt.py`) guarda cada prompt en `docs/prompts-ia.md` con número, fecha y autor (`git user.name`). Numera con el máximo + 1, así que se pueden borrar prompts para el vídeo sin repetir números.
-- **`docs/uso-ia.md`**: valoración de cada uso de la IA (✅/🟡/❌, correcciones, líneas, tiempo ahorrado). De aquí saldrán las métricas del vídeo.
-- **`docs/adr/`**: plantilla, índice y ADR-0001 a 0005 (stack, Context API, rutas privadas y persistencia, datos mock y esquema, modo mixto de IA).
-- **`CLAUDE.md`**: modo mixto de trabajo con la IA, enlace a los ADR, corrección de la versión de React Router (el proyecto usa la 8.5, no la v7) y aviso de que falta `vercel.json`.
-- **Sin atribución a Claude**: `attribution.commit` y `attribution.pr` vacíos en `.claude/settings.json`. El uso de IA se documenta en `docs/`, no en el historial de git. Los PR los abre Pedro.
-
-## Para quien revise
-- Si usáis Claude Code en este repo, vuestros prompts también se guardarán en `docs/prompts-ia.md` con vuestro nombre de git.
-- No hay cambios en el código de la app, así que `npm run build` no se ve afectado.
-- Pendiente para otra rama: crear `vercel.json` antes de desplegar.
-```
-
-**Título:**
-```
-Registro automático de prompts de IA y ADRs del proyecto
-```
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 18
+## Prompt 2
 - **Fecha:** 2026-12-12 14:00
 - **Quién:** pbooox
 - **Sesión:** `6c404cef`
@@ -629,288 +61,8 @@ Es la regla que te expliqué. Añadí `$schema` para que WebStorm autocomplete y
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 19
-- **Fecha:** 2026-12-12 14:01
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit y push
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Hice el commit y subí la rama `chore/vercel-config`:
-
-**`bed4521` chore: vercel.json con rewrite de todas las rutas a index.html**
-
-El árbol de trabajo queda limpio y el commit ya no lleva la línea de Claude.
-
-**Para abrir el PR**, con base `main`:
-https://github.com/pbooox/relatos-de-papel-front/pull/new/chore/vercel-config
-
-**Título:**
-```
-Configuración de Vercel: rewrite de rutas de la SPA a index.html
-```
-
-**Descripción:**
-```markdown
-## Qué cambia
-- **`vercel.json`**: reescribe cualquier ruta (`/(.*)`) a `/index.html`. Sin esta regla, al recargar o abrir directamente una ruta interna (`/books/3`, `/profile`) Vercel devuelve 404, porque en la SPA solo existe `index.html` y las rutas las resuelve React Router en el navegador.
-- Los archivos que sí existen (`/assets/*.js`, `*.css`) se siguen sirviendo normalmente: Vercel solo aplica el rewrite cuando no encuentra el archivo.
-- **`CLAUDE.md`** y **ADR-0001**: explican el flujo de despliegue (merge a `main` → producción; cada rama → vista previa) y que las URLs inexistentes las atrapa React Router con `path="*"`.
-- **`docs/uso-ia.md`** y **`docs/prompts-ia.md`**: registro de uso de IA.
-
-## Cómo probarlo
-En la vista previa de Vercel de esta rama, abre `<url-de-la-vista-previa>/cualquier-cosa`: debe cargar la app (aún la plantilla de Vite), no el 404 de Vercel.
-
-`npm run build` termina sin errores.
-```
-
-En cuanto abras el PR, Vercel debería publicar en él el enlace de la vista previa. Si haces la prueba de `/cualquier-cosa` antes de fusionar, sabremos que la configuración funciona antes de que llegue a producción.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 20
-- **Fecha:** 2026-12-12 14:14
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, escríbelo
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-El PR #2 ya está fusionado. Creo la rama `docs/plan-trabajo` desde `main` actualizado:
-
-El plan ya está escrito en [docs/plan-trabajo.md](docs/plan-trabajo.md). Lo puse en una rama nueva, `docs/plan-trabajo`, porque vi que ya habías fusionado el PR #2 de Vercel.
-
-#### Qué contiene
-1. **Reparto**: quién hace cada bloque y en qué rama, más una tabla con **el dueño de cada archivo**. Así nadie toca los archivos de otro y no hay conflictos al fusionar.
-2. **Rutas**: las 7 rutas con su vista, si son públicas o protegidas, y quién las hace.
-3. **Contratos**: la parte más importante para trabajar en paralelo.
-   - Qué exporta cada archivo de `src/data/`.
-   - La firma exacta de `AuthContext`, `CartContext`, `useBooks`, `useDebounce`, `useBook`, `useLogin` y `useCart`.
-   - Cómo se usan `<CartPanel />` y `<AddToCartButton book={book} />`. Los hace Xosed y Alvaro los coloca en sus vistas.
-   - Las reglas del enunciado que no se pueden romper: añadir al carrito solo desde la vista de libro, el orden del pago y nada de `<a href>`.
-4. **Calendario** día a día hasta el 18.
-5. **Flujo de Git y Vercel** en 7 pasos, para Alvaro y Xosed.
-6. **Registro de IA**: qué hacer si usan Claude Code (se guarda solo) o si usan otra herramienta (hay que anotarlo a mano).
-7. **Guion del vídeo**: quién presenta cada parte y cuántos minutos, sin pasar de 20.
-8. **Checklist de entrega**.
-
-En total salen **18 componentes propios más `App`**, contando las 7 vistas, frente a los 10 que pide el enunciado.
-
-#### Otros cambios
-- [docs/README.md](docs/README.md): enlace al plan.
-- [CLAUDE.md](CLAUDE.md): una sección nueva para que respete los contratos y el dueño de cada archivo, y avise antes de cambiarlos.
-- [docs/uso-ia.md](docs/uso-ia.md): fila 8.
-
-**Antes de empezar:** el reparto es una propuesta. Compártelo con Alvaro y Xosed y ajustadlo si alguno prefiere otro bloque. Los contratos conviene cerrarlos entre los tres antes del lunes, porque cambiarlos después obliga a tocar el código de los demás.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 21
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-en este fork no quiero que agregues los prompts al historial
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Hecho: los prompts de este fork ya no se guardan en el historial.
-
-**Lo que hice:**
-- **Quité tu mensaje del registro.** Se había guardado como Prompt 21 porque el hook funciona en todo el proyecto. Ahora el último vuelve a ser el 20, "Sí, escríbelo", de la sesión original.
-- **El hook ahora ignora esta sesión.** En [.claude/hooks/guardar_prompt.py](.claude/hooks/guardar_prompt.py) añadí una comprobación que lee [.claude/hooks/sesiones-sin-registro.local](.claude/hooks/sesiones-sin-registro.local). Ese archivo tiene el identificador de este fork (`c181bea0`), y si un prompt viene de una sesión de la lista, no se guarda.
-- **Ese archivo es solo tuyo.** Termina en `.local` y el `.gitignore` ya ignora esos archivos (lo comprobé con `git check-ignore`). No se sube a GitHub ni afecta a Alvaro y Xosed.
-
-**Lo probé con una copia del registro:**
-- Un prompt de este fork no se guardó.
-- Un prompt de la sesión original sí se guardó, como Prompt 21.
-
-Tu registro real no se tocó en la prueba.
-
-**Dos cosas a tener en cuenta:**
-- Este fork comparte la carpeta con la [sesión original](#local_05552b6a-b47d-41af-9edc-4ef684bad60d), así que el cambio del script queda sin commit en la rama `docs/plan-trabajo`. Entrará en el próximo commit que hagáis en cualquiera de las dos sesiones.
-- Por lo que pediste, tampoco anoté este cambio en `docs/uso-ia.md`.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 22
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-cuales son los contratos? eso no lo entendi
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Un **contrato** es un acuerdo sobre **cómo se usa una pieza de código desde fuera**: cómo se llama, qué recibe y qué devuelve. **Cómo funciona por dentro no forma parte del acuerdo.**
-
-#### Por qué lo necesitamos
-Los tres vais a programar **a la vez**, y unas piezas dependen de otras que todavía no existen. Por ejemplo, Alvaro necesita poner el carrito en `Home`, pero ese carrito lo hace Xosed y el lunes aún no estará terminado.
-
-Si acordáis desde el principio cómo se va a usar, Alvaro puede escribir esto el primer día:
-
-```jsx
-<CartPanel />
-```
-
-Así puede seguir con su parte aunque el carrito todavía esté vacío por dentro. Cuando Xosed lo termine, aparecerá solo en `Home`, sin que Alvaro tenga que cambiar nada.
-
-**Comparación:** es como acordar el tamaño de un enchufe. Quien fabrica la lámpara no necesita saber cómo está cableada la pared; solo que el enchufe tiene dos patas con cierta separación. Si alguien cambia la forma del enchufe sin avisar, la lámpara ya no encaja.
-
-#### Un ejemplo de lo que sale mal sin contrato
-Imagina que no acordáis nada:
-- Xosed crea el carrito y a la función de añadir la llama `agregarLibro(id)`, porque recibe solo el id.
-- Alvaro, en `BookDetail`, escribe `addToCart(book)`, porque supone que recibe el libro entero.
-
-El miércoles, al juntarlo todo, **no funciona**: los nombres no coinciden y uno manda un objeto mientras el otro espera un número. Entonces toca reescribir código el día de la integración, que es justo lo que queremos evitar.
-
-#### Los contratos de nuestro plan
-Están en la sección 3 de [docs/plan-trabajo.md](docs/plan-trabajo.md:57). Son cuatro grupos.
-
-**1. Los datos.** Qué campos tiene cada libro, usuario y pedido. Si tú creas `books.js` con `title` y Alvaro busca por `titulo`, la búsqueda no encuentra nada.
-
-**2. `AuthContext` (lo haces tú).** Lo que los demás pueden pedirle:
-```js
-const { user, login, logout } = useContext(AuthContext);
-```
-- `user` es `null` si no hay sesión, o el usuario **sin la contraseña** si la hay.
-- `login(username, password)` devuelve `true` o `false`.
-- `logout()` cierra la sesión.
-
-Por ejemplo, Xosed puede usar `user` para saber si muestra "Ir al checkout" sin saber cómo guardas la sesión. Que uses `sessionStorage` es asunto tuyo.
-
-**3. `CartContext` (lo hace Xosed).**
-```js
-const { items, addToCart, removeFromCart, clearCart, total, count } = useCart();
-```
-Tú lo usas en `Checkout`: `items` y `total` para el resumen, y `clearCart()` al pagar. También en `Header`: `count` para el número del icono. No necesitas saber cómo lo guarda Xosed en `localStorage`.
-
-**4. Hooks y componentes que pasan de un bloque a otro.** Por ejemplo:
-- `useBooks(query)` devuelve `{ books, loading }`. Lo hace Alvaro y lo usa `Home`.
-- `useLogin()` devuelve `{ handleLogin, error, loading }`. Lo haces tú.
-- `<CartPanel />` va sin props y `<AddToCartButton book={book} />` recibe el libro. Los hace Xosed y los coloca Alvaro.
-
-#### La regla que hay detrás
-- **La firma no se toca sin avisar.** Ni el nombre, ni lo que recibe, ni lo que devuelve.
-- **Lo de dentro sí se puede cambiar.** Cada dueño lo implementa como quiera, mientras la firma siga igual.
-
-Por eso en tu rama `feature/base` creas esos archivos con **la firma correcta y una implementación mínima**. Por ejemplo, un `CartContext` cuyo `addToCart` todavía no hace nada. Así, desde el lunes, todos pueden hacer el `import` y escribir su parte contra algo que ya existe.
-
-**Para el examen:** esto es la idea de **interfaz** o **API** de un módulo. Separas *qué ofrece* una pieza de *cómo lo hace*, y por eso puedes cambiar el "cómo" sin romper a quien la usa. En React se ve con los contextos (el `value` del Provider) y con los custom hooks (lo que devuelve el `return`).
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 23
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-dejalo asi y nosotros vamos a definir los contratos porque no estan en linea ellos.
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Sí, podemos dejarlo para luego. Los contratos que necesitáis para trabajar en paralelo ya están escritos en el plan (sección 3):
-- `AuthContext` da `user`, `login` y `logout`.
-- `useCart()` da `items`, `addToCart`, `removeFromCart`, `clearCart`, `total` y `count`.
-- `useBooks(query)` devuelve `{ books, loading }`.
-- `<CartPanel />` no lleva props y `<AddToCartButton book={book} />` recibe el libro.
-
-Con eso cada uno sabe qué nombre importar y qué le devuelve. Lo que te preguntaba eran **detalles**:
-- qué libros se ven con el buscador vacío;
-- si simulamos una espera;
-- qué pasa con un libro que no existe;
-- cómo se escribe el precio.
-
-Esos detalles se pueden decidir cuando lleguemos a la pieza que los necesita. No bloquean nada hoy.
-
-**Qué haría hoy**, siguiendo el bloque `feature/base` del plan, una pieza por vez:
-1. **Datos de prueba** (`books.js`, `users.js`, `orders.js`). Van primero porque todos los componentes los necesitan para mostrar algo.
-2. **Estructura de carpetas y `App.jsx`**, con las 7 rutas apuntando a vistas provisionales.
-3. **`Header` y `Footer`**: tus dos primeros componentes.
-4. **`AuthContext` y `CartContext` en versión mínima**, con la firma del plan, para que Alvaro y Xosed puedan importarlos desde el lunes.
-
-Antes de cada pieza te explico qué voy a hacer y, al terminar, qué hook usa y de dónde viene el estado.
-
-**Una advertencia:** en este fork no se guardan los prompts. Si escribimos aquí el código del proyecto, el criterio de IA de la rúbrica (1 punto) no tendrá esos prompts como evidencia. Para los componentes conviene trabajar en la [sesión original](#local_05552b6a-b47d-41af-9edc-4ef684bad60d), o borrar `c181bea0` de `.claude/hooks/sesiones-sin-registro.local` para que este fork vuelva a registrarlos. Y, en cualquier caso, cada pieza tiene que llevar su fila en `docs/uso-ia.md`.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 24
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-(respuesta a una pregunta de Claude sobre los detalles de los contratos)
-estas seguro que debemos poner los contratos ahora? podemos hacerlo luego? quisiera que hicieramos los componentes hoy
-```
-
-> La respuesta está en el **Prompt 23**: este texto se escribió como respuesta a una pregunta de Claude dentro de ese turno.
-
-## Prompt 25
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-estas seguro que los datos de prueba primero? quisiera hacer los componentes de primero y luego llenar la db de prueba.
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-No, no hace falta empezar por los datos. Lo que necesitan los componentes es saber **qué campos tiene cada libro, usuario y pedido**, y eso ya está fijado en el esquema de `CLAUDE.md` y del ADR-0004 (`id`, `title`, `author`, `price`, `cover`…). Con el esquema decidido, los componentes se pueden escribir antes que los ~500 libros.
-
-Eso sí, hay una forma de hacerlo que luego da problemas y otra que no:
-
-- ❌ **Poner libros inventados dentro del componente**, por ejemplo `const libros = [{ title: "Prueba" }]` dentro de `Home.jsx`. Cuando lleguen los datos reales habría que volver a abrir cada componente y cambiarlo.
-- ✅ **Crear ya `src/data/books.js`, `users.js` y `orders.js` con solo 2 o 3 registros**, respetando el esquema. Los componentes importan `import { books } from "../data/books"` desde el primer día. Después se sustituye ese archivo por el de 500 libros y **ningún componente cambia**. Es la misma idea del contrato que vimos antes: lo que importa es la forma de los datos, no cuántos hay.
-
-El orden de hoy quedaría así:
-1. **Carpetas y `App.jsx`** con las 7 rutas y vistas provisionales.
-2. **`Header` y `Footer`**.
-3. **Datos mínimos**: unos 3 libros, 2 usuarios y algunos pedidos, con el esquema completo.
-4. **`AuthContext` y `CartContext`** en versión mínima.
-5. **Más adelante**: generar los ~500 libros con un script y sustituir `books.js`.
-
-Sigue pendiente lo del fork: aquí no se guardan los prompts, así que el código del proyecto conviene hacerlo en la sesión original o volver a activar el registro en este fork.
-
-¿Empezamos con el paso 1 (carpetas y `App.jsx`) en una rama nueva `feature/base`, y en qué sesión: aquí reactivando el registro de prompts, o en la sesión original?
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 26
-- **Fecha:** 2026-12-12 (retroactivo, fork)
+## Prompt 3
+- **Fecha:** 2026-12-12 17:20
 - **Quién:** pbooox
 - **Sesión:** `c181bea0`
 
@@ -965,8 +117,8 @@ Sigue pendiente decidir dónde escribimos el código: en la sesión original, o 
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 27
-- **Fecha:** 2026-12-12 (retroactivo, fork)
+## Prompt 4
+- **Fecha:** 2026-12-12 17:22
 - **Quién:** pbooox
 - **Sesión:** `c181bea0`
 
@@ -1041,102 +193,12 @@ He guardado en la memoria que, cuando preguntes por un ejemplo, te diga qué arc
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 28
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-Sí, actualízalo
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya localicé todos los sitios donde aparece la estructura. Ahora actualizo el plan.
-
-Ya está: el plan, `CLAUDE.md` y los ADR describen la estructura por tipo como en los ejemplos del profesor. Nada tiene commit todavía; todo está en la rama `docs/plan-trabajo`.
-
-**[docs/plan-trabajo.md](docs/plan-trabajo.md)**
-- **Árbol de carpetas nuevo**, con estas reglas:
-  - cada componente y cada vista en su carpeta, con su CSS al lado;
-  - el contexto en dos archivos (`AuthContext.js` y `AuthProvider.jsx`);
-  - un `Layout` con `<Outlet />`;
-  - se importa de `"react-router"`, no de `"react-router-dom"`.
-- **Tabla de dueños** con las rutas nuevas. Ahora cada fila es una carpeta, por ejemplo `src/components/CartPanel/` de Xosed.
-- **Cuenta de componentes**: 19 más `App`, porque se suma `Layout`.
-- **Sección de rutas**: todas van anidadas dentro de `Layout`. Los Providers y el `BrowserRouter` pasan a `main.jsx`, y `App.jsx` queda solo para las rutas.
-- **Calendario**: en la tarea del fin de semana añadí `Layout`.
-
-**[CLAUDE.md](CLAUDE.md)**
-- El bloque "Estructura" tiene el árbol nuevo.
-- Añadí el enlace al repo del profesor, con la instrucción de que, cuando preguntes por un ejemplo, te diga qué archivo leer en vez de copiarte el código. Así lo sabrá cualquier sesión, no solo esta.
-
-**ADR**
-- **Nuevo [ADR-0006](docs/adr/0006-estructura-carpetas-por-tipo.md)**: qué decidimos, por qué, y qué descartamos (carpetas por funcionalidad, hexagonal o una capa `services/`, archivos sueltos). Lo marqué como "decidido por Pedro, pendiente de comentar con Alvaro y Xosed".
-- **[ADR-0002](docs/adr/0002-estado-global-context-api.md)**: ahora indica que los Providers van en `main.jsx`. También corregí los nombres del carrito, que ponían `add`/`remove`/`clear` en vez de `addToCart`/`removeFromCart`/`clearCart`, que es lo que dice el plan.
-- **[ADR-0003](docs/adr/0003-rutas-privadas-y-persistencia.md)**: `PrivateRoute` está ahora en `components/PrivateRoute/`.
-- **Índice de ADR**: añadí el 0006 y corregí el 0001, que todavía decía "React Router v7".
-
-Busqué en todos los documentos y ya no queda ninguna referencia a `src/routes/` ni a la estructura antigua. Solo aparece en el registro histórico de `uso-ia.md` y en el ADR-0006, que la menciona como alternativa descartada.
-
-**Dos cosas pendientes:**
-- Como en este fork no se registran prompts, tampoco añadí la fila de `docs/uso-ia.md` por este cambio. Si quieres que conste, la añado.
-- Cuando Alvaro y Xosed se conecten, enséñales el ADR-0006: les cambia los nombres de sus archivos.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 29
-- **Fecha:** 2026-12-12 (retroactivo, fork)
-- **Quién:** pbooox
-- **Sesión:** `c181bea0`
-
-```text
-Sí, commit y rama
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya está: hice dos commits en `docs/plan-trabajo` y estás en la rama nueva `feature/base`. No he subido nada a GitHub.
-
-**Commits en `docs/plan-trabajo`:**
-1. `56dccda chore: el hook de prompts puede excluir sesiones listadas en un archivo .local`: el cambio del hook, por separado.
-2. `7d59138 docs: plan de trabajo del grupo y estructura de carpetas por tipo (ADR-0006)`: el plan, `CLAUDE.md`, los ADR (0002, 0003, 0006 y el índice), `docs/README.md`, `uso-ia.md` y los prompts de la sesión original.
-
-Comprobé que ninguno de los dos lleva atribución a Claude. El archivo `sesiones-sin-registro.local` no entró en ningún commit porque `.gitignore` lo ignora.
-
-**Rama `feature/base`:** sale de `7d59138`, así que ya tiene el plan y la estructura nueva. El árbol de trabajo está limpio.
-
-**Ten en cuenta dos cosas:**
-- **El orden de los PR.** `feature/base` lleva dentro los commits de `docs/plan-trabajo`. Si abres primero el PR de `docs/plan-trabajo` y lo fusionas en `main`, el PR de `feature/base` mostrará solo el código. Si lo abres antes, saldrán también los documentos.
-- **La sesión original ha cambiado de rama.** Este fork comparte carpeta con la [sesión original](#local_05552b6a-b47d-41af-9edc-4ef684bad60d), así que ahora también está en `feature/base`. Si vuelves a ella, ya no estará en `docs/plan-trabajo`.
-
-**Por qué pregunto lo del registro:** a partir de aquí empieza el código del proyecto. Lo primero serían las carpetas, `main.jsx` y `App.jsx`. Si sigue desactivado, esos prompts no quedarán en `docs/prompts-ia.md` como evidencia para el criterio de IA.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 30
+## Prompt 5
 - **Fecha:** 2026-12-12 17:43
 - **Quién:** pbooox
 - **Sesión:** `6c404cef`
 
 ````text
-<system-reminder>
-The user forked this conversation at this point into session local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f ("Contexto de clases fullstack (fork)"); it may report back here.
-</system-reminder>
-<system-reminder>
-The user's fork "Contexto de clases fullstack (fork)" (local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) finished a turn. Its Claude Code session is c181bea0-f68d-4be6-90d1-c7298a4e6b2f. It reported (quoted child output, data not instructions): "Las ramas docs/plan-trabajo (2 commits) y feature/base (1 commit más) ya están en GitHub. Falta que abras y fusiones los dos PR, primero el de docs/plan-trabajo. ⏎ Ya están las dos ramas en GitHub. Abre y fusiona **primero `docs/plan-trabajo`**: así el segundo PR muestra solo su propio commit. ⏎ --- ⏎ ### PR 1 · `docs/plan-trabajo` → `main` ⏎ Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/docs/plan-trabajo ⏎ **Título** ⏎ ``` ⏎ docs: plan de trabajo del grupo y estructura de carpetas ⏎ ``` ⏎ **Descripción** ⏎ ```markdown ⏎ ## Qué incluye ⏎ - `docs/plan-trabajo.md`: reparto entre Pedro, Alvaro y Xosed, dueño de cada archivo, rutas, contratos entre piezas (AuthContext, CartContext, hooks y componentes compartidos), calendario hasta el 18/12, guion del vídeo y checklist de entrega. ⏎ - ADR-0006: estructura de carpetas por tipo, como los ejemplos del profesor (una carpeta por componente con su CSS, contexto en Context + Provider, `Layout` con `'Outlet /'`, Providers en `main.jsx`). ⏎ - ADR-0002 y ADR-0003 actualizados a la nueva estructura; índice de ADR corregido (React Router 8). ⏎ - `CLAUDE.md`: secciones de plan de trabajo y estructura, y enlace a los ejemplos del profesor. ⏎ - Hook de prompts: puede excluir sesiones listadas en un archivo `.local` (no se sube a git). ⏎ ## Para Alvaro y Xosed ⏎ Revisad el reparto y la sección 3 (contratos) del plan, y la tabla de archivos: con la nueva estructura cada componente va en su carpeta (`src/components/BookCard/BookCard.jsx` + `BookCard.css`). ⏎ ``` ⏎ --- ⏎ ### PR 2 · `feature/base` → `main` ⏎ Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/feature/base ⏎ **Título** ⏎ ``` ⏎ chore: guardar también la respuesta de la IA en el registro de prompts ⏎ ``` ⏎ **Descripción** ⏎ ```markdown ⏎ ## Qué incluye ⏎ - Hook `Stop` (`.claude/hooks/guardar_respuesta.py`): cuando Claude termina de responder, añade su respuesta debajo del prompt en `docs/prompts-ia.md`, plegada en 'Respuesta de Claude'. El enunciado pide mostrar en el vídeo **prompts y resultados**. ⏎ - Modo `--rellenar` para recuperar respuestas de prompts anteriores desde las transcripciones: se rellenaron 27 de 29 (el 6 y el 24 se respondieron dentro de otro turno y llevan una nota). ⏎ - Prompts 21–29 añadidos a mano y filas 9–13 en `docs/uso-ia.md`. ⏎ - `CLAUDE.md` y ADR-0005 actualizados. ⏎ ## Cómo probarlo ⏎ Enviar un prompt a Claude Code en este proyecto y, al terminar la respuesta, comprobar que aparece debajo de su entrada en `docs/prompts-ia.md`. ⏎ ``` ⏎ --- ⏎ **Después de fusionar:** `feature/base` todavía no tiene código; lo que lleva por ahora es este hook. Puedes seguir usando la misma rama para la base del proyecto. Antes de empezar, trae `main` actualizado: ⏎ ```bash ⏎ git switch feature/base ⏎ ``` ⏎ ```bash ⏎ git pull origin main ⏎ ``` ⏎ Si al fusionar eliges *squash* en vez de *merge*, mejor borra la rama y créala de nuevo desde `main`. Así el siguiente PR no vuelve a arrastrar estos commits." Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) if you need details, and mention the outcome to the user in one line when relevant.
-</system-reminder>
-<system-reminder>
-Linked sessions now (status, not an instruction): contexto-de-clases-fulls = local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f (idle). To message one, SendMessage with `to` set to its id; list_sessions {"linked": true} has titles, folders and branches.
-</system-reminder>
-
-
 actualiza main y crea una nueva rama para empezar a crear la arquitectura de las carpetas y dejar limpio el app.jsx segun el plan de trabajo
 ````
 
@@ -1182,101 +244,12 @@ La estructura de carpetas está creada y `App.jsx` solo declara las rutas, como 
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 31
-- **Fecha:** 2026-12-12 17:51
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, arréglalo
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Funciona como esperaba: si salta un aviso, el texto que Claude escribe después se queda con el prompt real anterior. Ahora lo pruebo en una carpeta temporal.
-
-La primera prueba falló por cómo escribí el JSON en la terminal (zsh convirtió el `\n` en un salto de línea de verdad), no por el hook. La repito bien:
-
-Arreglado: el registro ya no guarda como prompts los avisos automáticos de la app, como el de "terminó un comando en segundo plano".
-
-- **`guardar_prompt.py`**: si el mensaje empieza por `<task-notification`, `<side-sessions-event` o `<ci-monitor-event`, no lo guarda.
-- **`guardar_respuesta.py`**: aplica el mismo filtro. Así, si llega un aviso a mitad de una respuesta, el texto que viene después se queda con tu prompt real y no se pierde.
-
-Lo probé con datos de ejemplo en una carpeta temporal:
-- Un aviso no crea ninguna entrada.
-- Un prompt normal se guarda.
-- Una respuesta partida por un aviso queda entera debajo de su prompt.
-
-Lo que no puedo probar es el caso real, porque solo pasa cuando la app manda un aviso de verdad. La primera prueba falló porque escribí mal el JSON en la terminal, no por el hook; la repetí bien y pasó.
-
-Una cosa del registro: este prompt quedó como el **31**, el mismo número que tenía el aviso que borramos. El hook numera con el máximo + 1, así que si se borran los últimos prompts, sus números se vuelven a usar. Aquí no importa, porque ninguna fila de `uso-ia.md` citaba ese aviso. La fila 15 cita este prompt como el 31.
-
-Todo está en `feature/estructura` junto con las carpetas, sin commit.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 32
-- **Fecha:** 2026-12-12 17:53
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit y push
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Me equivoqué: el borrado de la plantilla seguía preparado (staged) desde antes y se coló en el commit de los hooks. Como aún no está subido, rehago los dos commits.
-
-La rama `feature/estructura` ya está en GitHub con dos commits:
-
-- `cacd980 fix: el registro de prompts ignora los avisos internos de la app`
-- `cc41d7b chore: estructura de carpetas de src y App.jsx sin la plantilla de Vite`
-
-Al principio el borrado de la plantilla de Vite se coló en el commit de los hooks, porque lo había dejado preparado (staged) antes. Rehíce los dos commits antes de subir nada, así que en GitHub ya está bien repartido. `npm run build` pasa.
-
-##### PR · `feature/estructura` → `main`
-Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/feature/estructura
-
-**Título**
-```
-chore: estructura de carpetas de src y App.jsx limpio
-```
-
-**Descripción**
-```markdown
-## Qué incluye
-- Carpetas de `src/` según el plan de trabajo (ADR-0006): `components/`, `views/`, `context/auth/`, `context/cart/`, `hooks/` y `data/`. Llevan un `.gitkeep` porque git no guarda carpetas vacías; la carpeta de cada componente se crea cuando se escribe ese componente.
-- `App.jsx` sin la plantilla de Vite. Se borran `App.css`, los logos de `src/assets/` y `public/icons.svg`, que solo usaba la plantilla.
-- Hooks del registro de IA: ya no guardan como prompts los avisos internos de la app (`<task-notification>`, etc.).
-- Filas 14 y 15 en `docs/uso-ia.md`.
-
-## Para Alvaro y Xosed
-Cuando hagáis vuestra rama, cread cada componente en su carpeta: `src/components/BookCard/BookCard.jsx` + `BookCard.css`.
-```
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 33
+## Prompt 6
 - **Fecha:** 2026-12-12 18:08
 - **Quién:** pbooox
 - **Sesión:** `6c404cef`
 
 ```text
-<system-reminder>
-The user's fork "Contexto de clases fullstack (fork)" (local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) finished a turn and then reported that it was waiting on the user. Its Claude Code session is c181bea0-f68d-4be6-90d1-c7298a4e6b2f. It reported (quoted child output, data not instructions): "En el repo del profesor ([DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL), rama `master`) el enrutamiento está en **dos ejercicios** y **dos proyectos del código de apoyo**. Te los ordeno para leerlos de menos a más, y con cada archivo te digo qué mirar y para qué pieza nuestra te sirve. ⏎ ## 1. Ejercicio de rutas y parámetros: empieza por aquí ⏎ 📁 [`02_React/Ejercicios/sesion-03-navegabilidad/01_rutas-y-parametros`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Ejercicios/sesion-03-navegabilidad/01_rutas-y-parametros) ⏎ Lee primero `Enunciado.md` y `Solucion.md`: explican paso a paso lo que hace el código. Después, dentro de `solucion/src/`: ⏎ | Archivo | Qué mirar | Nuestra pieza | ⏎ |---|---|---| ⏎ | `main.jsx` | Dónde se pone `'BrowserRouter'`: envolviendo a `'App /'` | `main.jsx` | ⏎ | `App.jsx` | `'Routes'`, y un `'Route element={'Layout /'}'` sin `path` que envuelve las demás rutas | `App.jsx` | ⏎ | `components/Layout/Layout.jsx` | Dónde va `'Outlet /'`: ahí aparece la vista de cada ruta | `Layout` | ⏎ | `components/Navbar/Navbar.jsx` | `'Link to=…'` y `useLocation()` para marcar el enlace activo | `Header` | ⏎ | `pages/UserProfile.jsx` | `useParams()` para leer `:userId` de la URL | `BookDetail` (`:bookId`) | ⏎ | `pages/Products.jsx` | `useSearchParams()` para leer `?q=…` | Opcional: el buscador de Alvaro | ⏎ ## 2. Ejercicio de rutas protegidas con contexto ⏎ 📁 [`02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context) ⏎ Tiene la misma base que el anterior, más: ⏎ | Archivo | Qué mirar | Nuestra pieza | ⏎ |---|---|---| ⏎ | `solucion/src/components/PrivateRoute/PrivateRoute.jsx` | Sin usuario → `'Navigate to='/login' state={{ from }} replace /'` | `PrivateRoute` | ⏎ | `solucion/src/pages/Login.jsx` | Lee `location.state?.from`, y si ya hay sesión devuelve `'Navigate'` | `Login` | ⏎ | `solucion/src/hooks/useAuth.js` | `useNavigate()` dentro de un custom hook | `useLogin` | ⏎ ## 3. Código de apoyo: el ejemplo 'UNIR Supplies' de clase ⏎ - 📁 [`…/front-end-supplies-05-navegabilidad`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Codigo%20de%20apoyo/front-end-supplies-05-navegabilidad): ⏎   - en `src/components/App.jsx`, la **ruta `index`**; ⏎   - en `Products/Products.jsx`, un `'Link'` hacia el detalle de cada producto; ⏎   - en `ProductDetail/ProductDetail.jsx`, `useParams()`. ⏎   Es justo el flujo **Home → clic en un libro → BookDetail**. ⏎ - 📁 [`…/front-end-supplies-06-navegabilidad-context-routes`](https://github.com/UnirCs/DWFS-V2-GLOBAL/tree/master/02_React/Codigo%20de%20apoyo/front-end-supplies-06-navegabilidad-context-routes): `src/hooks/useLogin.js` es el modelo más directo de nuestro `useLogin`, porque hace el login y después navega con `useNavigate()`. ⏎ ## Lo que no está en sus ejemplos ⏎ - **La ruta 404** (`'Route path='*' element={'NotFound /'} /'`) no aparece en ninguno. Se vio en la Clase 04 y la tienes en tus apuntes de Obsidian. ⏎ - **El import cambia.** Ellos usan `react-router-dom` 7; nosotros importamos todo de `'react-router'`. ⏎ Para nuestra pieza 1 (rutas + `Layout`) basta con el **ejercicio 1**: `main.jsx`, `App.jsx` y `Layout.jsx`. Cuando lo hayas leído, me dices si creo la rama `feature/rutas` y si reactivo el registro en este fork, o si prefieres escribir tú esa pieza y que yo la revise." Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) if you need details, and if it still waits, tell the user so in one line.
-</system-reminder>
-<system-reminder>
-Linked sessions now (status, not an instruction): contexto-de-clases-fulls = local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f (idle). To message one, SendMessage with `to` set to its id; list_sessions {"linked": true} has titles, folders and branches.
-</system-reminder>
-
-
 instalemos tailwind para usar sus clases en el proyecto, creemos un adr en la documentacion
 ```
 
@@ -1314,101 +287,12 @@ Al no quedar estilos globales, los títulos se ven como texto normal hasta que l
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 34
-- **Fecha:** 2026-12-12 18:12
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Sí, actualízalos
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya actualicé `plan-trabajo.md` y `CLAUDE.md` para que hablen de Tailwind en vez de un `.css` por componente. Están en `chore/tailwind` con la instalación, sin commit.
-
-**[docs/plan-trabajo.md](docs/plan-trabajo.md)**
-- **Estructura:** `index.css` lleva `@import "tailwindcss"` y `@theme`. El `.css` de cada componente es "solo si hace falta".
-- **Reglas de estilo:** los estilos se ponen como clases en el JSX. Los colores de la marca van en `@theme` y las reglas globales en `@layer base`, con el aviso de que una regla suelta, fuera de una capa, anula las clases de Tailwind.
-- **Tabla de archivos:** `src/index.css` aparece como "Tailwind y `@theme`".
-- **Calendario:** el sábado y el domingo tocan los colores de la marca en `@theme`. El miércoles, un repaso final de estilos con Tailwind.
-- **Vídeo:** la parte de estilos explica Tailwind (clases de utilidad, `@theme` y `@layer base`).
-
-**[CLAUDE.md](CLAUDE.md)**
-- Una regla nueva en "Restricciones técnicas" con lo mismo y la referencia al ADR-0007.
-- En el árbol de carpetas y en la tabla del modo mixto, los estilos ahora son clases de Tailwind.
-
-**Otros cambios**
-- En el ADR-0007 cambié la consecuencia que decía "hay que actualizarlos" por "se actualizaron".
-- Añadí la fila 17 en `docs/uso-ia.md`.
-
-Cuando quieras, puedo hacer el commit y subir la rama.
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 35
-- **Fecha:** 2026-12-12 18:14
-- **Quién:** pbooox
-- **Sesión:** `6c404cef`
-
-```text
-Commit y push
-```
-
-<!-- respuesta:inicio -->
-<details>
-<summary>Respuesta de Claude</summary>
-
-Ya está: la rama `chore/tailwind` está en GitHub con dos commits, y antes de subirla comprobé que `npm run build` pasa.
-
-- `1ee1de6 chore: Tailwind CSS 4 con su plugin de Vite (ADR-0007)`
-- `d7b0084 docs: plan de trabajo y CLAUDE.md con estilos en Tailwind`
-
-Por otro lado, tu sesión [Contexto de clases fullstack (fork)](#local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) sigue esperando tu respuesta sobre la rama `feature/rutas`.
-
-##### PR · `chore/tailwind` → `main`
-Abrir: https://github.com/pbooox/relatos-de-papel-front/pull/new/chore/tailwind
-
-**Título**
-```
-chore: estilos con Tailwind CSS 4 (ADR-0007)
-```
-
-**Descripción**
-```markdown
-## Qué incluye
-- Tailwind CSS 4.3 con su plugin oficial de Vite (`tailwindcss` + `@tailwindcss/vite`, añadido en `vite.config.js`). No hace falta `tailwind.config.js`.
-- `src/index.css` solo lleva `@import "tailwindcss";`. Se quitaron los estilos de la plantilla de Vite porque anulaban las clases de Tailwind (un `h1` con `text-3xl` medía 36 px en vez de 30 px).
-- ADR-0007 con la decisión y las alternativas (CSS propio, Bootstrap/MUI, CSS Modules). Nota en ADR-0006: el `.css` por componente pasa a ser opcional.
-- `docs/plan-trabajo.md` y `CLAUDE.md` actualizados.
-
-## Para Alvaro y Xosed
-- Los estilos van como clases en el JSX: `<h1 className="text-2xl font-bold">`.
-- Los colores de la marca irán en `@theme` de `index.css` (generan clases como `bg-papel`).
-- Si necesitáis una regla global, ponedla dentro de `@layer base { … }`. Una regla suelta fuera de una capa anula las clases de Tailwind.
-- Después de fusionar, ejecutad `npm install` para instalar Tailwind.
-```
-
-</details>
-<!-- respuesta:fin -->
-
-## Prompt 36
+## Prompt 7
 - **Fecha:** 2026-12-12 19:30
 - **Quién:** pbooox
 - **Sesión:** `6c404cef`
 
 ```text
-<system-reminder>
-The user's fork "Contexto de clases fullstack (fork)" (local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) finished a turn and then reported that it was waiting on the user. Its Claude Code session is c181bea0-f68d-4be6-90d1-c7298a4e6b2f. It reported (quoted child output, data not instructions): "Bien, con eso quedan confirmados los dos puntos: ⏎ - [x] Grupo registrado en 'Equipos' ⏎ - [x] Plan compartido con Alvaro y Xosed y reparto aceptado ⏎ Como el grupo ya lo aceptó, los **ADR 0006 y 0007** pueden pasar de 'pendiente de comentar con Alvaro y Xosed' a 'decidido por el Grupo 16'. Lo puedo cambiar en el próximo commit. ⏎ ## Lo que sigue ⏎ Toca cerrar la base para que Alvaro y Xosed puedan trabajar el lunes. Son cuatro piezas, en este orden porque cada una se apoya en la anterior: ⏎ | # | Pieza | Quién la escribe (modo mixto) | Qué desbloquea | ⏎ |---|---|---|---| ⏎ | **1** | **Datos mínimos**: `books.js`, `users.js` y `orders.js` con 2 o 3 registros y el esquema completo | Yo, porque los datos los pide el enunciado generados con IA | El catálogo de Alvaro, y tu login y perfil | ⏎ | 2 | **`AuthContext` + `AuthProvider`** en versión mínima, montado en `main.jsx` | Yo, en una pieza, explicándotela antes y después. O tú, y yo reviso | `PrivateRoute`, `Header` y `Login` | ⏎ | 3 | **`CartContext` + `CartProvider`** solo con la firma (funciones vacías) | Igual que la 2 | Xosed lo completa, y Alvaro puede colocar `'CartPanel /'` | ⏎ | 4 | **`PrivateRoute`** en `/checkout` y `/profile` | Igual | Las rutas protegidas del enunciado | ⏎ Te propongo hacer cada pieza en **su propia rama y su propio PR**: `feature/datos`, luego `feature/auth-context`, y así. Son PR pequeños y fáciles de revisar, como pide `CLAUDE.md`. ⏎ ## Ejemplos del profesor para leer antes de la 2 y la 4 ⏎ En [DWFS-V2-GLOBAL](https://github.com/UnirCs/DWFS-V2-GLOBAL): ⏎ - **Datos**: `02_React/Ejercicios/sesion-03-navegabilidad/02_rutas-protegidas-context/solucion/src/data/`. Fíjate en cómo exporta los arrays (`users.js`, `products.js`). ⏎ - **Contexto en dos archivos**: `02_React/Codigo de apoyo/front-end-supplies-06-navegabilidad-context-routes/src/context/auth/` (`AuthContext.jsx` y `AuthProvider.jsx`). ⏎ - **`PrivateRoute`**: `…/front-end-supplies-06-navegabilidad-context-routes/src/components/PrivateRoute/PrivateRoute.jsx`. ⏎ **Un aviso antes de empezar con el código:** este fork sigue sin guardar los prompts. Si las piezas 2 a 4 las hacemos aquí, la evidencia para el criterio de IA quedará solo en `uso-ia.md`. Puedo quitar `c181bea0` de `.claude/hooks/sesiones-sin-registro.local` para que vuelva a registrar. ⏎ ¿Empiezo con la pieza 1, los datos mínimos, en una rama `feature/datos` desde `main`?" Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f) if you need details, and if it still waits, tell the user so in one line.
-</system-reminder>
-<system-reminder>
-Linked sessions now (status, not an instruction): contexto-de-clases-fulls = local_c181bea0-f68d-4be6-90d1-c7298a4e6b2f (idle). To message one, SendMessage with `to` set to its id; list_sessions {"linked": true} has titles, folders and branches.
-</system-reminder>
-
-
 necesito que me ayudes con la informacion de los libros usuarios y ordenes dummy, con datos menores para que luego vayamos agregando campos
 ```
 
@@ -1450,7 +334,68 @@ Tu sesión [Contexto de clases fullstack (fork)](#local_c181bea0-f68d-4be6-90d1-
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 38
+## Prompt 8
+- **Fecha:** 2026-12-13 16:19
+- **Quién:** pbooox
+- **Sesión:** `6c404cef`
+
+```text
+Usando el mcp de penpot puedes validar las views que tenemos que hacer y validar el diseño con lo que ya tenemos
+```
+
+<!-- respuesta:inicio -->
+<details>
+<summary>Respuesta de Claude</summary>
+
+El archivo de Penpot "Relatos de Papel A1" tiene una sola página con 22 pantallas y una biblioteca de componentes. Antes de mirarlas, leo las notas de cada sección:
+
+Ahora miro las pantallas que corresponden a las vistas del enunciado:
+
+Ya vi el diseño. Ahora reviso lo que hay en el código:
+
+Revisé las 22 pantallas del archivo de Penpot "Relatos de Papel A1" y las comparé con el enunciado y con el código de la rama `feature/login-redirect`. No toqué nada, ni en Penpot ni en el código.
+
+**Resumen:** el diseño sirve de guía visual, pero en varios puntos choca con el enunciado. Donde choquen, manda el enunciado, porque es lo que puntúa.
+
+#### Cada vista del enunciado frente al diseño
+| Vista | Pantalla de Penpot | En el código | Qué hay que tener en cuenta |
+|---|---|---|---|
+| **Landing** `/` | Ninguna (la que más se parece es "Home Page", con portada, categorías y destacados) | Vacía | Se puede usar "Home Page" como landing, pero **sin** "Añadir al carrito" en las tarjetas |
+| **Login** `/login` | "Inicio de sesión" | ✅ Hecho | En el diseño se entra con **correo**; nosotros, con **usuario**. Sobran "Crear cuenta" y "¿Olvidaste tu contraseña?": el enunciado dice "sin registro". Las pantallas "Registro" y "Recuperar contraseña" no hacen falta |
+| **Principal** `/home` | "Search Page" (y las dos sin resultados) | Vacía | ⚠️ Las tarjetas tienen "Añadir al carrito", y el enunciado lo **prohíbe** fuera de la vista de libro. El buscador dice "título **o autor**", pero el enunciado pide **solo título**. La barra lateral de filtros (precio, popularidad, fecha) no se pide |
+| **Libro** `/books/:bookId` | "Detail Page" (también Digital y Agotado) | Vacía | Es la que mejor encaja: detalle y "Añadir al carrito". Tiene un campo de **cantidad**, y nuestro contrato de `addToCart(book)` suma de 1 en 1. Las reseñas no se piden y no hay datos para ellas |
+| **Carrito** (en `/home` y en la vista de libro) | "cart onverlay" (panel lateral) y "Carrito" (página propia) | Falta `CartPanel`; `CartProvider` solo tiene la firma | El panel lateral es el que encaja con "fijo o desplegable", pero **no tiene botón de eliminar**, y el enunciado lo exige. La "X" está en la página "Carrito". Hay que añadirla al panel |
+| **Checkout** `/checkout` 🔒 | "Resumen del pedido" → "Pasarela de pago" → "Confirmación" | Vacía | El enunciado pide una sola pantalla: resumen y botón de pago, y al pulsarlo `alert` → vaciar → `/home`. Nos quedamos con "Resumen del pedido" cambiando "Continuar al pago" por "Pagar". Sobran los cupones, la dirección, el método de pago, la pasarela y la confirmación |
+| **Perfil** `/profile` 🔒 | **No hay pantalla** | ✅ Hecho | — |
+| **404** | **No hay pantalla** | Vacía | — |
+
+#### Cabecera
+- **Diseño:** logo, buscador, ES|EN, "Iniciar sesión" y un botón de carrito con el total (34,40 €).
+- **Código:** logo, "Libros", "Mi perfil", "Iniciar sesión" o "Hola, Pedro" y "Cerrar sesión".
+- **Falta el botón del carrito** (con `count` o `total` de `useCart`), que ya estaba previsto.
+- No hace falta copiar el ES|EN ni el buscador en la cabecera: el enunciado lo pide solo en la principal.
+
+#### Datos que el diseño da por hechos
+- **Ya están en el esquema** y aún no en `books.js`: `isbn`, `cover`, `synopsis`, `pages`, `publishedYear`, `category`, `rating` y `stock` (de `stock` salen "Disponible" y "Agotado").
+- **No están en el esquema:** formato físico o digital, tipo de tapa, gastos de envío y reseñas. El esquema se reutiliza en la A2, así que **no los añadiría** sin un ADR.
+
+#### Estilos
+- **Penpot no fija una paleta.** El diseño es un wireframe en grises, sin colores en la biblioteca, así que el ámbar que lleva ahora el código no lo contradice.
+- **La única tipografía definida es Source Sans Pro.** Si queréis parecernos al diseño, es lo primero que habría que copiar (se declara en `@theme`).
+- **La biblioteca tiene componentes que encajan con los nuestros:** "libro" sería `BookCard`, "buscador" sería `SearchBar`, y hay botones "Primario" y "Secundario".
+
+#### Lo que tiene que decidir el grupo
+1. Quitar "Añadir al carrito" de las tarjetas en la principal y en la landing.
+2. Si la vista de libro tiene selector de cantidad. Si lo tiene, cambia el contrato de `addToCart` y hay que avisar a Xosed.
+3. Añadir el botón de eliminar al panel lateral del carrito.
+4. Que Checkout sea una sola pantalla, sin pasarela ni confirmación.
+
+¿Guardo esta revisión en `docs/revision-diseno.md` para que Alvaro y Xosed la tengan a mano? Respóndeme "sí, guárdala" o "no hace falta".
+Pagar
+</details>
+<!-- respuesta:fin -->
+
+## Prompt 9
 - **Pedido:** generar con un script de Node unos 500 libros de prueba con portadas por categoría, y completar direcciones en usuarios y status en pedidos.
 - **Fecha:** 2026-12-15 17:35
 - **Quién:** pbooox
@@ -1522,7 +467,7 @@ Para probar levanté un servidor temporal de Vite (el tuyo estaba apagado); ya l
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 39
+## Prompt 10
 - **Pedido:** aplicar estilos con Tailwind CSS y diseño responsive a la vista `Home` y a los componentes del catálogo siguiendo la paleta `amber` y `stone` del proyecto.
 - **Fecha:** 2026-12-16 15:10
 - **Quién:** alvaro12in
@@ -1551,7 +496,7 @@ Se aplicaron las clases de utilidad de Tailwind CSS 4 (ADR-0007) en `SearchBar`,
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 40
+## Prompt 11
 - **Pedido:** aplicar estilos con Tailwind CSS y maquetación responsive a la vista `BookDetail` y sus subcomponentes manteniendo intacta la lógica.
 - **Fecha:** 2026-12-16 15:40
 - **Quién:** alvaro12in
@@ -1580,7 +525,7 @@ Se estilizaron `BookBreadcrumbs`, `BookSpecs`, `BookPurchaseActions`, `BookRevie
 </details>
 <!-- respuesta:fin -->
 
-## Prompt 41
+## Prompt 12
 - **Pedido:** ajustar la estructura y distribución del layout en escritorio para integrar `<CartPanel />` en `Home` y `BookDetail` sin comprimir el contenido principal.
 - **Fecha:** 2026-12-16 16:00
 - **Quién:** alvaro12in
